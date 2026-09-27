@@ -1,0 +1,296 @@
+/* Jellyfin 12+ "modern" layout (the default on desktop and mobile).
+   The app bar is a fixed MUI AppBar followed by a spacer that tracks its height, so any height or
+   padding change here is picked up automatically. It is transparent at the top of a page and switches
+   to .MuiAppBar-colorDefault as soon as the page scrolls. The dashboard app bar is left alone. */
+.MuiAppBar-positionFixed:not(.dashboard-appBar) {
+  background-image: none;
+  box-shadow: none;
+  border-bottom: var(--borderWidth) solid transparent;
+  transition: background-color var(--transitionDefault), border-color var(--transitionDefault),
+    box-shadow var(--transitionDefault);
+}
+
+/* notch / status bar clearance for iOS PWAs and apps (the page spacer grows with it) */
+.MuiAppBar-positionFixed:not(.dashboard-appBar):has(> .MuiToolbar-root) {
+  padding-top: var(--safeAreaTop);
+}
+
+/* top of the page: transparent with a soft scrim that keeps the buttons legible over backdrops */
+.MuiAppBar-positionFixed.MuiAppBar-colorTransparent:not(.dashboard-appBar) {
+  background-color: transparent;
+  background-image: var(--appBarScrim);
+}
+
+/* scrolled: frosted glass */
+.MuiAppBar-positionFixed.MuiAppBar-colorDefault:not(.dashboard-appBar) {
+  color: var(--textColor);
+  background-color: var(--headerColor);
+  -webkit-backdrop-filter: var(--glassBlur);
+  backdrop-filter: var(--glassBlur);
+  border-bottom-color: var(--borderColor);
+  box-shadow: 0 0.75em 2em -1.25em rgba(0, 0, 0, 0.8);
+}
+
+.MuiAppBar-positionFixed:not(.dashboard-appBar) > .MuiToolbar-root {
+  min-height: var(--modernToolbarHeight);
+  column-gap: 0.25rem;
+}
+
+/* server name + logo */
+.MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-root:first-child {
+  color: var(--textColor);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  margin-inline-end: 0.5rem;
+  border-radius: var(--pillRadius);
+}
+
+/* library navigation pills */
+.MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-root:not(:first-child) {
+  color: var(--dimTextColor);
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.3rem 0.95rem;
+  border-radius: var(--pillRadius);
+  transition: background-color var(--transitionFast), color var(--transitionFast), box-shadow var(--transitionFast);
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-root:not(:first-child) .MuiButton-startIcon {
+  margin-inline-end: 0.4rem;
+  opacity: 0.85;
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-root:hover {
+  color: var(--textColor);
+  background-color: var(--surfaceHoverColor);
+}
+
+/* the library (or Favorites) that is currently open */
+.MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary {
+  color: #fff;
+  background-color: var(--accentSoft);
+  box-shadow: inset 0 0 0 var(--borderWidth) var(--accentRing);
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary .MuiButton-startIcon {
+  color: var(--accentLight);
+  opacity: 1;
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary:hover {
+  background-color: rgba(77, 159, 255, 0.22);
+}
+
+/* search, cast, SyncPlay and drawer buttons */
+.MuiAppBar-positionFixed:not(.dashboard-appBar) .MuiIconButton-root {
+  color: var(--textColor);
+  transition: background-color var(--transitionFast), color var(--transitionFast);
+}
+
+.MuiAppBar-positionFixed:not(.dashboard-appBar) .MuiIconButton-root:hover {
+  background-color: var(--surfaceHoverColor);
+}
+
+/* user avatar */
+.MuiAppBar-positionFixed:not(.dashboard-appBar) .MuiAvatar-root {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--textColor);
+  background-color: var(--selectorBackgroundColor);
+  box-shadow: 0 0 0 0.125rem var(--darkerGradientPoint), 0 0 0 0.2rem var(--borderColor);
+  transition: box-shadow var(--transitionFast);
+}
+
+.MuiAppBar-positionFixed:not(.dashboard-appBar) .MuiIconButton-root:hover .MuiAvatar-root,
+.MuiAppBar-positionFixed:not(.dashboard-appBar) .MuiIconButton-root.Mui-focusVisible .MuiAvatar-root {
+  box-shadow: 0 0 0 0.125rem var(--darkerGradientPoint), 0 0 0 0.25rem var(--activeColor);
+}
+
+.MuiAppBar-positionFixed:not(.dashboard-appBar) .MuiIconButton-root:has(> .MuiAvatar-root):hover {
+  background-color: transparent;
+}
+
+/* ---- library toolbar (second row on library pages) ---- */
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root {
+  row-gap: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+/* view picker ("Movies", "Collections", "Genres", ...) */
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root > .MuiButton-root:first-child {
+  color: var(--textColor);
+  padding-inline: 0.5rem 0.25rem;
+  margin-inline-start: -0.5rem;
+  border-radius: var(--smallRadius);
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root > .MuiButton-root:first-child .MuiTypography-root {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root > .MuiButton-root:first-child .MuiButton-endIcon {
+  color: var(--dimTextColor);
+  margin-inline-start: 0.125rem;
+}
+
+/* item count */
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root .MuiChip-root {
+  height: 1.75rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* play all / shuffle / queue: one accent pill */
+.MuiAppBar-positionFixed .MuiButtonGroup-contained {
+  border-radius: var(--pillRadius);
+  background: var(--accentGradient);
+  box-shadow: 0 0.4em 1.1em -0.5em var(--accentGlow);
+  overflow: hidden;
+}
+
+.MuiAppBar-positionFixed .MuiButtonGroup-contained > .MuiButton-root {
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  padding-inline: 1rem;
+}
+
+.MuiAppBar-positionFixed .MuiButtonGroup-contained > .MuiButton-root:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.MuiAppBar-positionFixed .MuiButtonGroup-contained > .MuiButtonGroup-grouped:not(:last-of-type) {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* filter / sort / view settings / pagination: one glass pill */
+.MuiAppBar-positionFixed .MuiButtonGroup-text {
+  border-radius: var(--pillRadius);
+  background-color: var(--surfaceHoverColor);
+  box-shadow: inset 0 0 0 var(--borderWidth) var(--borderColor);
+  overflow: hidden;
+}
+
+.MuiAppBar-positionFixed .MuiButtonGroup-text > .MuiButton-root {
+  color: var(--dimTextColor);
+  min-width: 2.75rem;
+}
+
+.MuiAppBar-positionFixed .MuiButtonGroup-text > .MuiButton-root:hover {
+  color: var(--textColor);
+  background-color: var(--surfaceHoverColor);
+}
+
+.MuiAppBar-positionFixed .MuiButtonGroup-text > .MuiButtonGroup-grouped:not(:last-of-type) {
+  border-color: var(--borderColor);
+}
+
+.MuiAppBar-positionFixed .MuiButtonGroup-text > .MuiButton-colorPrimary {
+  color: var(--accentLight);
+}
+
+/* ---- pages ---- */
+
+/* item details: let the backdrop run under the transparent app bar, like the legacy layout did */
+#reactRoot > .MuiBox-root:has(.itemDetailPage:not(.hide)) > .MuiAppBar-positionFixed + [aria-hidden="true"] {
+  height: 0 !important;
+}
+
+#reactRoot main .itemDetailPage .itemBackdrop,
+.layout-mobile #reactRoot main .itemDetailPage .itemBackdrop {
+  margin-top: 0 !important;
+}
+
+/* short heroes (albums, seasons, people, and any page while audio is playing) must still clear the app bar */
+#reactRoot main .itemDetailPage .itemBackdrop {
+  min-height: calc(var(--modernToolbarHeight) + var(--safeAreaTop) + 1em);
+}
+
+.layout-mobile #reactRoot main .itemDetailPage .itemBackdrop::before {
+  display: none;
+}
+
+/* desktop scrollers slide their rows with transforms and 12.x only clips them on TV, so wide rows
+   (cast, home sections) let the page pan sideways; clip keeps sticky elements working */
+#reactRoot main .page {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* React pages on the modern layout manage their own top offset */
+#reactRoot main .libraryPage:not(.itemDetailPage) {
+  padding-top: 0.5em !important;
+}
+
+#reactRoot main .homePage.libraryPage.withTabs {
+  padding-top: 0.25em !important;
+}
+
+/* the library alphabet picker */
+.alphaPicker-fixed-right {
+  padding-inline-end: max(0.25rem, env(safe-area-inset-right, 0px));
+}
+
+/* keep library grids clear of the picker; card widths are derived from the viewport, so the
+   reserved space is taken out of the width calculation too to keep the same number of columns */
+.padded-bottom-page:has(> .alphaPicker-fixed-right) > .itemsContainer {
+  --alphaPickerSpace: calc(2.5rem + env(safe-area-inset-right, 0px));
+  padding-right: calc(var(--sidePadding) + var(--alphaPickerSpace)) !important;
+}
+
+.padded-bottom-page:has(> .alphaPicker-fixed-right) > .itemsContainer > .card {
+  --effectiveWidth: calc(100vw - var(--padding) * 2 - var(--sidePadding) * 2 - var(--alphaPickerSpace));
+}
+
+.alphaPicker-fixed-right > .MuiPaper-root {
+  background-color: var(--surfaceColor);
+  -webkit-backdrop-filter: var(--glassBlur);
+  backdrop-filter: var(--glassBlur);
+  border-radius: var(--pillRadius);
+  box-shadow: inset 0 0 0 var(--borderWidth) var(--borderColor);
+  padding: 0.25rem 0.125rem;
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root {
+  border: 0;
+  border-radius: var(--pillRadius) !important;
+  margin: 0 !important;
+  padding: 0.1rem 0.45rem;
+  color: var(--dimTextColor);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root:hover {
+  color: var(--textColor);
+  background-color: var(--surfaceHoverColor);
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected,
+.alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected:hover {
+  color: #fff;
+  background-color: var(--uiAccentColor);
+}
+
+/* ---- small screens ---- */
+@media (max-width: 40em) {
+  .MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root > .MuiButton-root:first-child .MuiTypography-root {
+    font-size: 1.2rem;
+  }
+
+  .MuiAppBar-positionFixed .MuiButtonGroup-contained > .MuiButton-root {
+    padding-inline: 0.75rem;
+  }
+
+  .MuiAppBar-positionFixed .MuiButtonGroup-text > .MuiButton-root {
+    min-width: 2.5rem;
+  }
+}

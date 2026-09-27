@@ -1,0 +1,156 @@
+#loginPage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(1em + var(--safeAreaTop)) 1em calc(1em + var(--safeAreaBottom));
+  overflow-y: auto;
+  background: radial-gradient(1000px 600px at 50% -10%, rgba(31, 111, 235, 0.16), transparent 60%), linear-gradient(180deg, var(--lighterGradientPoint), var(--darkerGradientPoint)), var(--loginPageBgUrl);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+}
+
+#loginPage .padded-left.padded-right.padded-bottom-page {
+  width: min(28em, 100%);
+  background: rgba(10, 14, 26, 0.6);
+  padding: 2em 2em 1em 2em !important;
+  border-radius: var(--largerRadius);
+  -webkit-backdrop-filter: var(--glassBlur);
+  backdrop-filter: var(--glassBlur);
+  border: var(--defaultBorder);
+  box-shadow: 0 2em 4em -2em rgba(0, 0, 0, 0.8), 0 0 4em -1em rgba(31, 111, 235, 0.18);
+  box-sizing: border-box;
+  transform: translateY(3em);
+}
+
+.manualLoginForm .sectionTitle,
+.visualLoginForm > h1 {
+  display: none;
+}
+
+#loginPage .padded-left.padded-right.padded-bottom-page:has(.visualLoginForm:not(.hide)) {
+  width: min(40em, 100%);
+}
+
+/* standalone pages (login, server select, forgot password) fill the screen under the transparent
+   app bar of the Jellyfin 12+ modern layout instead of starting below its spacer */
+#reactRoot > .MuiBox-root:has(.standalonePage:not(.hide)) > .MuiAppBar-positionFixed + [aria-hidden="true"] {
+  height: 0 !important;
+}
+
+/* stock .standalonePage padding is !important, so this has to be as well */
+#reactRoot main #loginPage {
+  padding-top: calc(var(--modernToolbarHeight) + var(--safeAreaTop) + 2.5em) !important;
+}
+
+#loginPage .raised,
+#loginPage .button-alt {
+  background: rgba(160, 190, 255, 0.05);
+}
+
+#loginPage .raised:hover,
+#loginPage .button-alt:hover {
+  background: rgba(160, 190, 255, 0.1);
+}
+
+@media (max-width: 40em) {
+  #loginPage {
+    align-items: flex-start;
+  }
+
+  #loginPage .padded-left.padded-right.padded-bottom-page {
+    padding: 1.5em 1.25em 0.75em 1.25em !important;
+    transform: translateY(2.5em);
+  }
+
+  .manualLoginForm::before,
+  .visualLoginForm::before {
+    font-size: 1.5em;
+    top: -3.25em;
+  }
+}
+
+#divUsers .squareCard {
+  width: 30% !important;
+}
+
+.layout-mobile #divUsers .squareCard {
+  width: 45% !important;
+}
+
+@media (max-width: 40em) {
+  #divUsers .squareCard {
+    width: 45% !important;
+  }
+}
+
+.manualLoginForm::before,
+.visualLoginForm::before {
+  content: var(--loginPageText);
+  position: relative;
+  display: block;
+  top: -3.5em;
+  margin-bottom: -1em;
+  font-size: 1.875em;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+}
+
+.manualLoginForm,
+.visualLoginForm {
+  position: relative;
+}
+
+#quickConnectPreferencesPage .padded-left.padded-right.padded-bottom-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#txtLoginDisclaimer {
+  resize: none;
+}
+
+.startTimeText,
+.endTimeText,
+.positionTime,
+.runtime {
+  width: 4.5em;
+  box-sizing: border-box;
+}
+
+.startTimeText {
+  margin: 0 !important;
+}
+
+.endTimeText {
+  justify-content: right;
+  padding-inline-end: 0.8em;
+  margin: 0 0 0 0.75em !important;
+}
+
+.startTimeText,
+.endTimeText {
+  padding-top: 0.25em;
+}
+
+.startTimeText,
+.positionTime {
+  text-align: start;
+  justify-content: left;
+}
+
+.endTimeText,
+.runtime {
+  text-align: end;
+  justify-content: right;
+}
+
+.filterIndicator {
+  background: var(--activeColor);
+}

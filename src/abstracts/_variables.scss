@@ -1,0 +1,176 @@
+:root {
+  --aspenFinFooterText: "AspenFin";
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------
+     Palette - Abyss Blue
+     ------------------------------------------------------------------ */
+  --accent: 77, 159, 255;
+  /* space-separated channels for modern rgb(r g b / a) syntax */
+  --accentRgb: 77 159 255;
+  --accentLight: rgb(111, 180, 255);
+  --accentDeep: rgb(31, 111, 235);
+  --accentSoft: rgba(77, 159, 255, 0.16);
+  --accentSofter: rgba(77, 159, 255, 0.08);
+  --accentRing: rgba(111, 180, 255, 0.4);
+  --accentGradient: linear-gradient(135deg, var(--uiAccentColor), var(--btnSubmitColor));
+
+  --darkerGradientPoint: #010204;
+  --darkerGradientPointAlpha: rgba(1, 2, 4, 0.9);
+  --lighterGradientPoint: #04060e;
+  --lighterGradientPointAlpha: rgba(4, 6, 14, 0.88);
+  --gradientPointAlpha: rgba(77, 159, 255, 0.08);
+  --headerColor: rgba(4, 6, 14, 0.82);
+  --drawerColor: rgba(10, 14, 26, 0.94);
+  --borderColor: rgba(120, 150, 210, 0.16);
+  --darkerBorderColor: rgba(120, 150, 210, 0.1);
+  --lighterBorderColor: rgba(111, 180, 255, 0.25);
+  --selectorBackgroundColor: #121a2c;
+  --selectorBackgroundColorAlpha: rgba(18, 26, 44, 0.66);
+  --activeColorAlpha: rgba(77, 159, 255, 0.9);
+  --activeColor: rgb(77, 159, 255);
+  --osdSeekBarPlayedColor: rgb(77, 159, 255);
+  --osdSeekBarBufferedColorAlpha: rgba(139, 151, 176, 0.35);
+  --osdSeekBarThumbColor: var(--textColor);
+  --tableBodyColor: #0a0e1a;
+  --uiAccentColor: rgb(77, 159, 255);
+  --uiAccentColorHover: rgb(111, 180, 255);
+  --btnMiniPlayColor: rgb(31, 111, 235);
+  --btnMiniPlayBorderColor: rgb(111, 180, 255);
+
+  /* surfaces (glass panels, menus, dialogs) */
+  --surfaceColor: rgba(10, 14, 26, 0.9);
+  --surfaceRaisedColor: rgba(16, 23, 40, 0.94);
+  --surfaceHoverColor: rgba(160, 190, 255, 0.08);
+  --surfaceActiveColor: rgba(160, 190, 255, 0.14);
+  --glassBlur: blur(18px) saturate(140%);
+  --panelShadow: 0 1.25em 3em -1em rgba(0, 0, 0, 0.7), 0 0 0 var(--borderWidth) var(--borderColor);
+
+  /* Base component colors */
+  --btnDeleteColor: rgb(169, 29, 29);
+  --btnDeleteBorderColor: rgb(217, 84, 84);
+  --btnSubmitColor: rgb(31, 111, 235);
+  --btnSubmitBorderColor: rgb(111, 180, 255);
+  --checkboxCheckedBgColor: rgb(77, 159, 255);
+  --highlightOutlineColor: rgb(77, 159, 255);
+  --indicatorColor: rgba(55, 55, 55, 0.85);
+  --playedIndicatorColor: rgb(34, 197, 94);
+  --accentGlow: rgba(77, 159, 255, 0.4);
+  --inputFocusGlow: rgba(77, 159, 255, 0.16);
+  --defaultBorder: var(--borderWidth) solid var(--borderColor);
+  --defaultLighterBorder: var(--borderWidth) solid var(--lighterBorderColor);
+
+  /* dark theme based text colors */
+  --textColor: #e6ebf5;
+  --dimTextColor: #8b97b0;
+  --mutedTextColor: #5d6880;
+
+  /* ------------------------------------------------------------------
+     Textures
+     ------------------------------------------------------------------ */
+  --backgroundGradient: linear-gradient(180deg, var(--lighterGradientPoint) 0%, var(--darkerGradientPoint) 100%);
+  --backgroundAbyssGlow: radial-gradient(1100px 650px at 82% -15%, rgba(31, 111, 235, 0.1), transparent 60%),
+    radial-gradient(800px 500px at 0% 115%, rgba(77, 159, 255, 0.06), transparent 55%);
+  --cardBackgroundGradient: linear-gradient(180deg, var(--selectorBackgroundColor) 0%, var(--tableBodyColor) 100%);
+  --backgroundAlphaOverlay: linear-gradient(180deg, rgba(1, 2, 4, 0.9) 78%, transparent);
+  --headerColorGradient: linear-gradient(180deg, rgba(4, 6, 14, 0.96) 30%, rgba(4, 6, 14, 0.7) 65%, transparent 95%);
+  --headerColorGradientAlt: linear-gradient(180deg, rgba(4, 6, 14, 0.98), 70%, transparent);
+  --headerBlurMask: linear-gradient(180deg, white 50%, 85%, transparent);
+  --cardFooterGradient: linear-gradient(0deg, rgba(1, 2, 4, 0.95), 45%, transparent);
+  --topOSDGradient: linear-gradient(180deg, rgba(1, 2, 4, 0.86), 45%, rgba(1, 2, 4, 0));
+  --bottomOSDGradient: linear-gradient(0deg, rgba(1, 2, 4, 0.9), 45%, rgba(1, 2, 4, 0));
+  --itemBackdropMask: linear-gradient(180deg, rgba(0, 0, 0, 0.9), 75%, transparent);
+  /* legibility scrim behind the transparent app bar (Jellyfin 12+ modern layout) */
+  --appBarScrim: linear-gradient(180deg, rgba(1, 2, 4, 0.72), rgba(1, 2, 4, 0.35) 55%, transparent);
+
+  /* ------------------------------------------------------------------
+     Sizes, radii, motion
+     ------------------------------------------------------------------ */
+  --largerRadius: 1.25em;
+  --largeRadius: 1em;
+  --smallRadius: 0.5em;
+  --smallerRadius: 0.375em;
+  --pillRadius: 100em;
+  --borderWidth: 0.06em;
+  --borderWidthDouble: 0.12em;
+  --sidePadding: 3.3%;
+  --itemColumnGap: 1em;
+  --minEpisodeCardWidth: 26em;
+  --blurSmallest: blur(2px);
+  --blurDefault: blur(5px);
+  --blurLarge: blur(10px);
+  --blurLargest: blur(20px);
+  --shadow: 0.1em 0.1em 0.15em hsla(0, 0%, 0%, 0.3);
+  --focusRing: 0 0 0 0.125em var(--darkerGradientPoint), 0 0 0 0.25em var(--activeColor);
+  --easeOut: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transitionFast: 150ms var(--easeOut);
+  --transitionDefault: 250ms var(--easeOut);
+  /* height of the Jellyfin 12+ modern app bar row (the page spacer adapts to it automatically) */
+  --modernToolbarHeight: 56px;
+  /* notch / home-indicator insets; --safe-area-inset-* can be provided by native wrappers */
+  --safeAreaTop: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safeAreaBottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+
+  /* ------------------------------------------------------------------
+     Options - override any of these in your Custom CSS after the import
+     ------------------------------------------------------------------ */
+
+  /* use "" to enable a fancy blur behind the app header / top bar [default];
+     use none (without quotes) to disable it (legacy layout only) */
+  --headerBlurLayerVisibility: "";
+  /* use --headerColorGradient if the above is enabled [default];
+     use --headerColorGradientAlt otherwise (legacy layout only) */
+  --headerBackground: var(--headerColorGradient);
+  /* fill out YOUR-JELLYFIN-SERVER-ADDRESS with a relevant host address;
+     url("<YOUR-JELLYFIN-SERVER-ADDRESS>/Branding/Splashscreen?format=webp&foregroundLayer=1&quality=33&width=3840&height=2160&blur=2"); */
+  --loginPageBgUrl: url("");
+  --loginPageText: "Sign in to continue";
+  /* use 2.8em keep the overlay play button at bottom-left corner [default];
+     use 50% to place it at the center of a card */
+  --overlayPlayButtonPosition: 2.8em;
+  /* use 'Material Symbols Rounded' for the new icons (~5mb) [default];
+     use 'Material Symbols Rounded Minimal' to reduce bandwidth usage (~115kb) (may break compatibility with plugins);
+     use 'Material Icons' to revert to stock Jellyfin icons */
+  --iconPack: "Material Symbols Rounded";
+  /* none: hides the watched and mark favorite buttons on hover [default];
+     block: makes them visible */
+  --extraCardButtonsVisibility: none;
+  /* block: makes the three-dot menu button visible [default];
+     none: hides the three-dot menu button on hover */
+  --menuButtonVisibility: block;
+  /* block: keeps the original (foreign) title visible if it is available [default];
+     none: always hides the original title of Movie/TV */
+  --itemOriginalTitleVisibility: block;
+  /* none: hides the media library card labels [default];
+     block: makes them visible */
+  --libraryLabelVisibility: none;
+  /* block: shows the Movie/TV clear logo if it is available [default];
+     none: makes the clear logo always hidden */
+  --clearLogoVisibility: block;
+  /* none: dynamically hides the main title of Movie/TV if its logo is available [default];
+     block: makes the title always visible */
+  --itemTitleVisibility: none;
+  /* block: shows the music artist clear logo if it is available [default];
+     none: makes the music artist clear logo always hidden */
+  --artistClearLogoVisibility: block;
+  /* none: makes the music artist title always hidden [default];
+     block: shows the text-based music artist title */
+  --artistTitleVisibility: none;
+  /* unset: makes the artist background dim for better clear logo visibility on desktops [default];
+     none: makes the music artist page background fully visible */
+  --artistPageBackground: unset;
+  /* block: shows the mini play or three-dot button on cards only on mobile [default];
+     none: makes them always hidden only on mobile */
+  --miniOverlayButtonVisibility: block;
+  /* use 5em to enable the fading app bar (seamless);
+     use 4.6em to get the solid app bar (cleaner with border) (legacy layout only) */
+  --appBarHeight: 5em;
+  /* use 10% to crop the top 10% of a backdrop image on a 16:9 screen (recommended) [default];
+     use a figure between 0% and 20% according to your liking */
+  --backdropTrimFromTop: 10%;
+  /* use 1 to keep the size 'Continue Watching' cards normal [default];
+     use numbers greater than 1.0 to increase their size (example: 1.25) */
+  --resumeCardScale: 1;
+  /* scale applied to a card while hovered with a mouse; use 1 to disable the lift effect */
+  --cardHoverScale: 1.02;
+}

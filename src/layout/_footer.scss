@@ -1,0 +1,16 @@
+.dashboardFooter {
+  font-family: "Noto Sans", serif;
+  transition: transform 50ms;
+}
+
+#myPreferencesMenuPage > div:after,
+.dashboardFooter::after {
+  content: var(--aspenFinFooterText);
+  font-size: 0.8em;
+  color: var(--borderColor);
+  display: inline-grid;
+  width: 100%;
+  width: -webkit-fill-available;
+  justify-content: center;
+  font-weight: 600;
+}

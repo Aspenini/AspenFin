@@ -1,0 +1,539 @@
+.detailPageWrapperContainer {
+  padding-top: unset;
+  margin-top: unset;
+}
+
+.layout-desktop .detailPageWrapperContainer {
+  background: transparent;
+  min-height: 46vh;
+  background: linear-gradient(180deg, transparent, 17vh, var(--darkerGradientPointAlpha) 50vh);
+}
+
+.layout-tv .detailPageWrapperContainer {
+  padding-left: 30vw;
+  background: transparent;
+  min-height: 46vh;
+  background: linear-gradient(0deg, var(--darkerGradientPointAlpha) 70%, 85%, transparent);
+}
+
+.detailPagePrimaryContainer {
+  align-content: space-between;
+  align-items: stretch;
+  justify-content: end;
+  flex-direction: column;
+  /* center content on desktop */
+  align-items: center;
+  /* this aligns the plot to left on 10.11.0 */
+  text-align: left;
+  /* temporarily disabled for 10.11.0 */
+  /* margin-bottom: -1.5em; */
+}
+
+/* this disables block padding on pre-10.11.0 */
+.layout-mobile .detailPagePrimaryContainer.detailRibbon,
+.layout-mobile .detailPagePrimaryContainer > .detailRibbon {
+  padding: 0 var(--sidePadding);
+}
+
+/* [dir=ltr] .detailPagePrimaryContent {
+    padding-right: 0;
+} */
+.layout-desktop .detailPagePrimaryContainer {
+  background: transparent;
+}
+
+.layout-desktop .detailPageSecondaryContainer {
+  background-color: transparent;
+}
+
+/* this removes the extra large left padding on 10.11.0 */
+.detailPagePrimaryContainer > .detailPagePrimaryContent,
+[dir=ltr] .detailPagePrimaryContainer > .detailRibbon,
+[dir=ltr] .detailPagePrimaryContainer.detailRibbon {
+  padding-left: var(--sidePadding);
+}
+
+.layout-mobile .detailPagePrimaryContent {
+  padding-left: var(--sidePadding) !important;
+  padding-right: var(--sidePadding) !important;
+}
+
+/* this places main media buttons below the title on 10.11.0 */
+.layout-desktop [dir=ltr] .detailRibbon,
+.layout-tv [dir=ltr] .detailRibbon {
+  flex-direction: column;
+}
+
+.detailPagePrimaryContainer > .detailPagePrimaryContent {
+  padding-top: 0;
+}
+
+.detailPageSecondaryContainer {
+  /* use !important for pre-10.11.0 compatibility */
+  padding-top: 0 !important;
+}
+
+/* this hides the header home button everywhere except the main media page */
+.skinHeader-withBackground:not(.semiTransparent) .headerHomeButton {
+  display: none;
+}
+
+/* workaround to show the header home button on the main media page on phones*/
+.layout-mobile:has(#itemDetailPage:not(.hide)) .headerHomeButton {
+  display: block;
+}
+
+.pageTitle {
+  height: 1.5em;
+}
+
+.headerLeft .pageTitle {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.paper-icon-button-light > .material-icons {
+  font-size: 1.25em;
+}
+
+#itemDetailPage .emby-scroller-container,
+#itemDetailPage .emby-scroller,
+#itemDetailPage .scrollX {
+  margin: 0 calc(-1 * var(--sidePadding));
+  padding-left: calc(var(--sidePadding));
+  /* mask-image: linear-gradient(90deg, transparent, white var(--sidePadding), white calc(100vw - var(--sidePadding)), transparent); */
+}
+
+.layout-desktop .emby-scroller-container,
+.layout-desktop .emby-scroller,
+.layout-desktop .scrollX {
+  --itemColumnGap: 0.5em;
+}
+
+.emby-scroller,
+.scrollX {
+  padding-left: calc(var(--sidePadding));
+}
+
+.sectionTabs .scrollX {
+  padding-left: 0;
+}
+
+.itemsContainer:not(.editorsChoiceItemsContainer, .vertical-list) {
+  column-gap: var(--itemColumnGap);
+  row-gap: 1em;
+}
+
+/* this is a workaround to add a gap between the last child and the edge of the screen on phones */
+.layout-mobile .itemsContainer:not(.editorsChoiceItemsContainer, .vertical-wrap, .vertical-list)::after {
+  content: "13";
+  color: transparent;
+}
+
+.layout-desktop .sectionTitle,
+.layout-tv .sectionTitle {
+  font-size: 1.5rem !important;
+}
+
+.emby-scrollbuttons,
+[dir=ltr] .emby-scrollbuttons {
+  padding-top: 0;
+}
+
+.emby-scrollbuttons-button.paper-icon-button-light > .material-icons {
+  font-size: 1.5em;
+  place-content: center;
+}
+
+.detailRibbon {
+  background-color: transparent;
+}
+
+.mediaInfoItem {
+  border-radius: var(--smallRadius);
+  font-weight: 500;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.itemMiscInfo-primary {
+  column-gap: 0.5em;
+}
+
+.mediaInfoOfficialRating {
+  background: transparent !important;
+  font-size: 0.75em;
+  font-family: "Noto Sans", sans-serif;
+  line-height: 1.5em;
+  transform: translateY(-0.15em);
+  font-weight: 600;
+  border: var(--defaultBorder);
+  color: var(--textColor);
+}
+
+.starIcon {
+  background: linear-gradient(to right, #90cea1, #01b4e4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-left: -0.125em;
+  transform: translateY(-0.02em);
+}
+
+[dir=ltr] .mediaInfoCriticRating {
+  background-size: 30%;
+  padding-left: 1.5em;
+}
+
+[dir=ltr] .mediaInfoCriticRating::after {
+  content: "%";
+}
+
+.detailRibbon:has(.portraitCard .folder) {
+  min-height: 32vh;
+  align-content: flex-end;
+}
+
+.layout-desktop .detailRibbon:has(.person) {
+  min-height: 15vh;
+  align-content: flex-end;
+}
+
+.layout-desktop .detailRibbon {
+  height: 100%;
+  min-height: 25vh;
+  margin-top: unset;
+}
+
+@keyframes animMoveDown {
+  from {
+    transform: translateY(-2em);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes animMoveDownSecondaryPage {
+  from {
+    transform: translateY(-2em);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+}
+@keyframes animMoveUp {
+  from {
+    transform: translateY(-90%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+}
+body:not(.hide-scroll) > .videoPlayerContainer {
+  position: relative !important;
+  -webkit-mask: var(--headerBlurMask);
+  mask: var(--headerBlurMask);
+  height: 80vh;
+}
+
+.layout-mobile body:not(.hide-scroll) > .videoPlayerContainer {
+  height: 40vh;
+  z-index: 1;
+}
+
+.layout-desktop > body:not(.hide-scroll) > .videoPlayerContainer ~ #reactRoot > .backgroundContainer.withBackdrop {
+  opacity: 0.25;
+}
+
+.itemBackdrop {
+  display: block !important;
+}
+
+.layout-desktop .itemBackdrop {
+  height: calc(73vh - var(--primaryItemPageNegativeSpace));
+}
+
+.layout-mobile .itemBackdrop {
+  margin-top: 0;
+  position: sticky;
+  top: -30%;
+  -webkit-mask: var(--itemBackdropMask);
+  mask: var(--itemBackdropMask);
+  animation: animMoveDown 0.5s ease-out forwards;
+  height: 45vh;
+}
+
+.layout-tv .itemBackdrop {
+  height: 33vh;
+}
+
+#itemDetailPage:has(.subtitle) .itemBackdrop,
+#itemDetailPage:has(.musicParentName) .itemBackdrop,
+#itemDetailPage:has(.detailImageContainer .backdropCard) .itemBackdrop,
+#itemDetailPage:has(.detailImageContainer .squareCard) .itemBackdrop,
+#itemDetailPage:has(.detailImageContainer .person) .itemBackdrop,
+#itemDetailPage:has(.detailImageContainer .queue) .itemBackdrop,
+#itemDetailPage:has(.detailImageContainer .book) .itemBackdrop,
+#itemDetailPage:has(.detailImageContainer .live_tv) .itemBackdrop {
+  height: calc(73vh - var(--secondaryItemPageNegativeSpace));
+}
+
+#itemDetailPage:has(.detailImageContainer .cardPadder-square > .person) .itemBackdrop {
+  height: calc(92vh - var(--secondaryItemPageNegativeSpace));
+}
+
+.detailLogo {
+  display: var(--clearLogoVisibility);
+  top: calc(100vh - var(--clearLogoBottomSpace) - var(--primaryItemPageNegativeSpace));
+  left: 0;
+  width: 40%;
+  transform: translateY(-100%);
+  margin: auto 30%;
+  height: 25vh;
+  background-position: bottom;
+}
+
+.layout-mobile .detailLogo {
+  display: var(--clearLogoVisibility);
+  z-index: 1;
+  position: absolute;
+  left: 1em;
+  top: 45vh;
+  margin: auto 0%;
+  width: calc(100vw - 2em);
+  max-height: 17vh;
+  animation: animMoveUp 1s ease-out forwards;
+}
+
+.layout-tv .detailLogo {
+  display: var(--clearLogoVisibility);
+  height: 20vh;
+  top: 39vh;
+  left: 30vw;
+  width: 60vw;
+  margin: auto 5vw;
+}
+
+#itemDetailPage:has(.subtitle) .detailLogo {
+  top: calc(100vh - 6em - var(--secondaryItemPageNegativeSpace));
+}
+
+.layout-desktop #itemDetailPage:has(.detailImageContainer .person) .detailLogo {
+  top: calc(100vh - var(--secondaryItemPageNegativeSpace));
+}
+
+.layout-mobile #itemDetailPage:has(.subtitle) .detailLogo {
+  top: calc(100vh - 11em - var(--secondaryItemPageNegativeSpace));
+}
+
+.layout-desktop .detailImageContainer .card {
+  position: relative !important;
+  width: 22vh !important;
+  float: none;
+  left: 0 !important;
+  top: 0;
+  right: 0;
+  margin: auto;
+  margin-bottom: 0;
+  place-self: center;
+}
+
+.detailImageContainer .card.backdropCard {
+  width: 40vh !important;
+  max-width: 50vw;
+}
+
+.detailImageContainer .card {
+  display: none;
+}
+
+.layout-tv .detailImageContainer .card {
+  width: 25vw !important;
+  display: block !important;
+  position: fixed !important;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  left: var(--sidePadding);
+  align-content: center;
+  transform: none;
+}
+
+.layout-mobile .detailImageContainer .card {
+  -webkit-filter: drop-shadow(0 0 0.25rem rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 0 0.25rem rgba(0, 0, 0, 0.25));
+}
+
+/* this brings the buttons and title to the center in main media page */
+.layout-mobile [dir=ltr] .infoWrapper,
+.layout-mobile .infoWrapper {
+  padding-left: 0;
+}
+
+.infoWrapper {
+  align-content: end;
+  place-items: center;
+  display: grid;
+  /* this centers the title and other text on 10.11.0 */
+  text-align: center;
+}
+
+/* Both the blocks below position the poster in main media page in the center */
+.layout-mobile .detailImageContainer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-left: 0 !important;
+}
+
+.layout-mobile .detailImageContainer:has(.card:not(.portraitCard)) {
+  height: 0;
+}
+
+.layout-mobile .detailImageContainer .card {
+  position: inherit !important;
+  margin-top: -150%;
+  max-width: 60vw;
+}
+
+.layout-mobile .detailPageWrapperContainer {
+  padding-top: 0;
+  margin-top: 0.5em;
+}
+
+/* this hides the detail logo  when media card is visible */
+#itemDetailPage:has(.detailImageContainer .backdropCard) .detailLogo,
+#itemDetailPage:has(.detailImageContainer .album) .detailLogo {
+  z-index: 2;
+  display: none;
+}
+
+#itemDetailPage:has(.detailImageContainer .person) .detailLogo {
+  z-index: 2;
+  display: var(--artistClearLogoVisibility);
+}
+
+/* this hides the main media title when the clear logo is available*/
+.detailLogo:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1 {
+  z-index: 2;
+  display: var(--itemTitleVisibility);
+}
+
+.detailImageContainer:has(.squareCard .person) ~ .nameContainer h1 {
+  display: var(--artistTitleVisibility);
+}
+
+/* this shows the main media title and the poster when the clear logo is unavailable*/
+.detailLogo.hide ~ .detailPageWrapperContainer .nameContainer h1 {
+  display: block !important;
+}
+
+.detailImageContainer:has(.backdropCard) ~ .nameContainer h1,
+.detailImageContainer:has(.album) ~ .nameContainer h1 {
+  display: block !important;
+}
+
+.detailImageContainer .card.backdropCard:has(.cardImageIcon.album) {
+  max-width: 20vh;
+}
+
+.detailImageContainer .card.backdropCard:has(.cardImageIcon.album) .cardScalable {
+  aspect-ratio: 1/1;
+}
+
+#childrenContent:has(.listItem[data-type=Audio]),
+.programGuideSection {
+  border: var(--defaultBorder);
+  border-radius: var(--largeRadius);
+  padding: 0.5em;
+  background-color: var(--lighterGradientPointAlpha);
+}
+
+/* this shows the poster in the cast, book, live tv and other pages */
+.detailImageContainer > .backdropCard,
+.detailImageContainer > .squareCard,
+.detailImageContainer > .card:has(.book),
+.detailImageContainer > .card:has(.person),
+.detailImageContainer > .card:has(.album),
+.detailImageContainer > .card:has(.queue),
+.detailImageContainer > .card:has(.live_tv) {
+  display: block;
+}
+
+/* this hides artist's poster */
+.detailImageContainer .squareCard:has(.person) {
+  display: none;
+}
+
+#itemDetailPage:has(.subtitle),
+#itemDetailPage:has(.musicParentName) {
+  background: var(--backgroundAlphaOverlay);
+}
+
+#itemDetailPage:has(.detailImageContainer .cardPadder-square > .person) {
+  background: var(--artistPageBackground, var(--backgroundAlphaOverlay));
+}
+
+.layout-mobile #itemDetailPage:has(.detailImageContainer .backdropCard) .itemBackdrop,
+.layout-mobile #itemDetailPage:has(.subtitle) .itemBackdrop,
+.layout-mobile #itemDetailPage:has(.musicParentName) .itemBackdrop {
+  animation: animMoveDownSecondaryPage 0.5s ease-out forwards;
+}
+
+.layout-mobile .cardImageIcon {
+  font-size: 3.5em;
+}
+
+.homeLibraryButton {
+  width: min(45%, 12rem);
+  min-width: 15%;
+  margin: 0 !important;
+}
+
+@media (max-width: 50em) {
+  .homeLibraryButton {
+    width: 47.6% !important;
+  }
+}
+@media (orientation: portrait) and (max-width: 40em) {
+  [data-type=Movie] .listItemImage,
+  [data-type=Series] .listItemImage {
+    display: unset;
+  }
+  .dashboardActionsContainer {
+    font-size: min(3.6vw, 98%);
+  }
+}
+@media (orientation: portrait) {
+  /* hides sync button on home screen on phones only in portrait mode */
+  .layout-mobile .skinHeader.noHomeButtonHeader .headerSyncButton {
+    display: none;
+  }
+  .layout-mobile .btnPlay.detailButton:not(.play-button) {
+    flex: 0 0 100%;
+    margin-right: 0 !important;
+  }
+}
+h2 {
+  font-size: 1.25em;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+}
+
+.tagline {
+  font-size: 1.3em;
+  font-weight: 400;
+  margin: 0;
+  font-style: italic;
+  color: var(--textColor);
+}

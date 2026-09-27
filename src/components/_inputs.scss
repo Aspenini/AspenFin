@@ -1,0 +1,134 @@
+.emby-textarea {
+  font-family: consolas, monaco, monospace;
+}
+
+.customCssContainer textarea {
+  max-height: 40vh;
+  overflow-y: auto !important;
+}
+
+.emby-select-withcolor,
+.emby-select,
+.emby-input,
+.emby-textarea {
+  background-color: var(--selectorBackgroundColor);
+  border: var(--defaultLighterBorder);
+  border-radius: var(--smallRadius);
+  padding: 0.5em !important;
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
+  color: #fff;
+}
+
+.emby-select-withcolor:focus,
+.emby-input:focus,
+.emby-textarea:focus {
+  border-color: var(--uiAccentColor) !important;
+  box-shadow: 0 0 0 3px var(--inputFocusGlow) !important;
+  outline: none !important;
+}
+
+@supports (display: revert) {
+  .emby-select-withcolor:focus,
+  .emby-input:focus,
+  .emby-textarea:focus {
+    border-color: var(--uiAccentColor) !important;
+    box-shadow: 0 0 0 3px var(--inputFocusGlow) !important;
+    outline: none !important;
+  }
+}
+.emby-select-withcolor > option {
+  color: inherit;
+  background-color: var(--selectorBackgroundColor);
+}
+
+.inputContainer .emby-input-iconbutton {
+  color: rgba(255, 255, 255, 0.5);
+  margin-left: -2.5em;
+  background-color: transparent !important;
+}
+
+.searchfields-txtSearch {
+  padding: 0.75em 1.5em !important;
+  border-radius: 4em;
+}
+
+.searchfields-icon {
+  padding: 0.25em;
+  margin-left: -1.75em;
+  margin-bottom: 0;
+  border-radius: var(--largeRadius);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.searchfields-icon:active,
+.inputContainer .emby-input-iconbutton:active {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.searchFields > .searchFieldsInner {
+  flex-direction: row-reverse;
+}
+
+.nameContainer > h3,
+.nameContainer > h1 {
+  word-break: break-word;
+  overflow: hidden;
+}
+
+.nameContainer > h1.itemName,
+.nameContainer > h1.parentName {
+  font-size: clamp(2.25em, 4.5vw, 4em);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  white-space: pre-wrap;
+  padding-bottom: 0.5ch;
+  color: white;
+}
+
+.nameContainer > h1.itemName,
+.nameContainer > h1.parentName,
+.nameContainer > h1.itemName a,
+.nameContainer > h1.parentName a {
+  font-weight: 200;
+}
+
+.nameContainer > h1.itemName bdi,
+.nameContainer > h1.parentName bdi,
+.nameContainer > h1.itemName a,
+.nameContainer > h1.parentName a {
+  overflow: hidden;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.layout-mobile .nameContainer > h1.itemName,
+.layout-mobile .nameContainer > h1.parentName,
+.layout-mobile .nameContainer > h1.parentNameLast {
+  font-size: 2em;
+  word-wrap: break-word;
+  padding-bottom: 0ch;
+}
+
+.subtitle {
+  font-size: 2em;
+  padding-bottom: 1em;
+}
+
+.layout-mobile .subtitle {
+  font-size: 1.5em;
+  padding-bottom: 0.5em;
+}
+
+.itemName.originalTitle {
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+  color: var(--dimTextColor);
+  display: var(--itemOriginalTitleVisibility);
+}

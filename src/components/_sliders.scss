@@ -1,0 +1,201 @@
+.lyricPage {
+  padding: 0 var(--sidePadding);
+}
+
+.lyricsLine {
+  font-size: 2em;
+  color: var(--textColor);
+  text-align: center;
+  align-self: center;
+  font-weight: 600;
+  transition: transform 0.125s;
+}
+
+.pastLyric,
+.futureLyric {
+  transform: scale(0.85);
+  font-weight: 400;
+  text-align: center;
+}
+
+.pastLyric {
+  opacity: 0.45;
+}
+
+.buttonActive {
+  color: var(--uiAccentColor) !important;
+}
+
+#divRunningTasks progress {
+  width: calc(100% - 7em);
+}
+
+.listItemImage .itemProgressBar {
+  position: absolute;
+  margin: 8%;
+}
+
+.layout-mobile .listItemImage .itemProgressBar {
+  position: absolute;
+  justify-self: center;
+  margin-bottom: 5%;
+}
+
+.itemProgressBar:not(.backgroundProgress):not(.playbackProgress):not(.transcodingProgress) {
+  backdrop-filter: var(--blurLarge);
+  background-color: var(--osdSeekBarBufferedColorAlpha) !important;
+  height: 0.35em;
+  overflow: hidden;
+  border-radius: var(--largeRadius);
+}
+
+.layout-mobile .itemProgressBar:not(.backgroundProgress, .playbackProgress, .transcodingProgress) {
+  width: calc(100% - 2em);
+}
+
+.layout-mobile .backdropCard .itemProgressBar:not(.backgroundProgress, .playbackProgress, .transcodingProgress),
+.layout-mobile .portraitCard .itemProgressBar:not(.backgroundProgress, .playbackProgress, .transcodingProgress) {
+  width: 100%;
+  width: -webkit-fill-available;
+}
+
+.itemProgressBarForeground {
+  border-radius: 0 var(--largeRadius) var(--largeRadius) 0;
+  background-color: var(--dimTextColor);
+}
+
+.backgroundProgress > div,
+.backgroundProgress {
+  background-color: var(--darkerGradientPoint);
+}
+
+.playbackProgress > div {
+  background-color: var(--uiAccentColor);
+}
+
+::-moz-progress-bar {
+  background: var(--uiAccentColor) !important;
+  border-radius: 0 var(--smallRadius) var(--smallRadius) 0;
+}
+
+::-webkit-progress-value {
+  background: var(--uiAccentColor) !important;
+  border-radius: 0 var(--smallRadius) var(--smallRadius) 0;
+}
+
+progress,
+::-webkit-progress-bar {
+  background: var(--darkerGradientPoint) !important;
+  border: var(--defaultBorder) !important;
+  border-radius: var(--smallRadius);
+  overflow: hidden;
+}
+
+progress + span {
+  color: var(--uiAccentColor) !important;
+}
+
+.mdl-spinner__circle {
+  border-color: var(--uiAccentColor);
+  border-width: 0.22em;
+}
+
+.mdl-slider-container {
+  height: 1em;
+}
+
+.mdl-slider {
+  height: unset;
+}
+
+.mdl-slider-background-flex-container {
+  padding: 0;
+}
+
+/* this is the osd player slider */
+.mdl-slider-background-flex {
+  border-radius: var(--smallRadius);
+  height: 0.4em;
+  margin-top: -0.2em;
+  background: var(--osdSeekBarBufferedColorAlpha);
+  transition: 0.2s linear;
+}
+
+.sliderContainer:active .mdl-slider-background-flex {
+  height: 0.6em;
+  margin-top: -0.3em;
+}
+
+.mdl-slider-background-lower {
+  background-color: var(--osdSeekBarPlayedColor);
+}
+
+.mdl-slider-background-upper {
+  background-color: var(--osdSeekBarBufferedColorAlpha);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+  background: var(--osdSeekBarThumbColor);
+  width: 0.4em !important;
+  height: 0.4em !important;
+  border-radius: 0.4em;
+}
+
+.sliderContainer:hover .mdl-slider::-webkit-slider-thumb {
+  width: 0.2em !important;
+  height: 0.8em !important;
+  border-radius: 0.2em;
+  transform: scale(1);
+}
+
+.sliderContainer:active .mdl-slider::-webkit-slider-thumb,
+.mdl-slider.show-focus:focus::-webkit-slider-thumb {
+  width: 0.2em !important;
+  height: 0.8em !important;
+  border-radius: 0.2em;
+  transform: scale(1) scaleY(1.25);
+}
+
+/* These Firefox thumb styles are separate because combining them breaks the effect from chrome */
+.mdl-slider::-moz-range-thumb {
+  background: var(--osdSeekBarThumbColor);
+  width: 0.4em !important;
+  height: 0.4em !important;
+  border-radius: 0.4em;
+}
+
+.sliderContainer:hover .mdl-slider::-moz-range-thumb {
+  width: 0.2em !important;
+  height: 0.8em !important;
+  border-radius: 0.2em;
+  transform: scale(1);
+}
+
+.sliderContainer:active .mdl-slider::-moz-range-thumb,
+.mdl-slider.show-focus:focus::-moz-range-thumb {
+  width: 0.2em !important;
+  height: 0.8em !important;
+  border-radius: 0.2em;
+  transform: scale(1) scaleY(1.25);
+}
+
+.sliderMarkerContainer {
+  margin: 0 0.1em;
+}
+
+.sliderMarker.watched {
+  background-color: var(--osdSeekBarPlayedColor);
+}
+
+.sliderMarker {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.iconOsdProgressInner {
+  background: var(--osdSeekBarPlayedColor);
+}
+
+.selectLabel {
+  max-height: 2em;
+}

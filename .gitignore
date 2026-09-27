@@ -1,0 +1,12 @@
+/tmp.txt
+/commits.csv
+/node_modules
+/.cache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun-debug.log*
+Thumbs.db
+/Theme/mod.css
+/Theme/assets/add-ons/seamless-fork-compatibility-nightly.css
+/Theme/assets/add-ons/seamless-fork-compatibility-nightly-min.css

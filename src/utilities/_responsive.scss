@@ -1,0 +1,109 @@
+/* The modern layout is responsive, but Jellyfin only flags .layout-mobile on phones/tablets by user agent.
+   These width-based rules keep narrow desktop windows (and split-screen tablets) looking right. */
+
+.mainDetailButtons {
+  flex-wrap: wrap;
+  row-gap: 0.25em;
+}
+
+.itemMiscInfo {
+  flex-wrap: wrap;
+  row-gap: 0.25em;
+}
+
+/* Jellyfin only shows a backdrop on desktop windows at least 1000px wide, so narrower windows get a
+   shorter hero; the logo is positioned from the same variable and moves up with it */
+@media (max-width: 999.98px) {
+  .layout-desktop #itemDetailPage {
+    --primaryItemPageNegativeSpace: 38vh;
+  }
+}
+
+@media (max-width: 62.5em) {
+  .layout-desktop .detailLogo {
+    width: 60%;
+    margin: auto 20%;
+  }
+
+  #itemDetailPage .detailSection {
+    column-gap: 1.5em;
+  }
+}
+
+@media (max-width: 50em) {
+  /* stack the details grid (overview, details, tracks, next up, episodes) into one column */
+  #itemDetailPage .detailSection {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .layout-desktop .detailLogo {
+    width: 80%;
+    margin: auto 10%;
+    height: 20vh;
+  }
+
+  .layout-desktop .detailImageContainer .card {
+    width: 18vh !important;
+  }
+
+  .itemDetailsGroup,
+  .trackSelections {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 40em) {
+  .layout-desktop .card {
+    --padding: 1px;
+  }
+
+  .layout-desktop .btnPlay.detailButton {
+    flex: 0 0 100%;
+    margin-right: 0 !important;
+  }
+
+  .layout-desktop .mainDetailButtons {
+    padding: 0 1.25em;
+  }
+
+  .tagline {
+    font-size: 1.1em;
+  }
+
+  .dialog:not(.dialog-fullscreen) {
+    max-width: calc(100vw - 1.5em);
+  }
+
+  .upNextContainer {
+    margin: 1em !important;
+    max-width: calc(100vw - 2em) !important;
+  }
+
+  .skip-button-container {
+    bottom: calc(7rem + var(--safeAreaBottom));
+  }
+}
+
+/* phones in landscape: keep the detail page hero from swallowing the whole screen */
+@media (orientation: landscape) and (max-height: 30em) {
+  .layout-mobile .itemBackdrop {
+    height: 70vh;
+  }
+
+  .layout-mobile .detailLogo {
+    max-height: 25vh;
+  }
+}
+
+/* coarse pointers: comfortable touch targets for the bits that are tiny by default */
+@media (pointer: coarse) {
+  .alphaPicker-fixed-right .MuiToggleButton-root {
+    padding: 0.2rem 0.55rem;
+  }
+
+  .emby-select-withcolor,
+  .emby-input {
+    min-height: 2.75em;
+  }
+}

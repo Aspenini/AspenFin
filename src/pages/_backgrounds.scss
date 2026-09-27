@@ -1,0 +1,106 @@
+html,
+.nowPlayingPlaylist,
+.nowPlayingContextMenu,
+.backgroundContainer:not(.withBackdrop),
+.backgroundContainer:not(.backgroundContainer-transparent),
+.backdropContainer {
+  background-color: var(--darkerGradientPoint);
+  background-image: var(--backgroundAbyssGlow), var(--backgroundGradient);
+  background-attachment: fixed;
+}
+
+.layout-mobile .backgroundContainer:not(.withBackdrop),
+.layout-mobile .backgroundContainer:not(.backgroundContainer-transparent) {
+  background-attachment: scroll;
+}
+
+.backdropImage {
+  background-position-y: clamp(0%, var(--backdropTrimFromTop) * 5, 100%);
+}
+
+.backdropImage:after,
+.backdropImage:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: inherit;
+}
+
+.backdropImage:after {
+  z-index: 0;
+  height: 80vh;
+  -webkit-mask: linear-gradient(180deg, rgb(0, 0, 0) 75%, transparent);
+  mask: linear-gradient(180deg, rgb(0, 0, 0) 75%, transparent);
+}
+
+.layout-desktop .backdropImage:after {
+  transition: opacity 0.25s;
+}
+
+.backdropImage:before {
+  transform: scale(1.1);
+  filter: var(--blurLargest);
+}
+
+.backgroundContainer.withBackdrop {
+  opacity: 0.4;
+  background-image: var(--backgroundAbyssGlow), linear-gradient(0deg, var(--darkerGradientPoint), 45%, var(--darkerGradientPointAlpha));
+}
+
+.layout-tv .backgroundContainer.withBackdrop {
+  background-image: var(--backgroundAbyssGlow), linear-gradient(0deg, var(--darkerGradientPoint), 45%, var(--darkerGradientPointAlpha));
+}
+
+.layout-mobile .withSectionTabs .backgroundContainer.withBackdrop {
+  opacity: 0.4;
+}
+
+.layout-mobile .backgroundContainer.withBackdrop {
+  opacity: 0.4;
+  background-image: var(--backgroundAbyssGlow), var(--backgroundGradient);
+  background-attachment: scroll;
+}
+
+.withSectionTabs .backgroundContainer.withBackdrop {
+  background-image: var(--backgroundAbyssGlow), var(--backgroundGradient);
+}
+
+.layout-desktop .withSectionTabs .backdropImage:after {
+  opacity: 0;
+}
+
+.layout-mobile .withSectionTabs .backdropImage:after {
+  display: none;
+}
+
+@keyframes animScaleUp {
+  from {
+    transform: translateY(-2.5%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+.backdropImageFadeIn {
+  transform-origin: bottom center;
+  animation: animScaleUp 0.5s ease-out forwards;
+}
+
+.appfooter {
+  background-color: var(--headerColor) !important;
+  -webkit-backdrop-filter: var(--blurLargest) !important;
+  backdrop-filter: var(--blurLargest) !important;
+  padding-bottom: var(--safeAreaBottom);
+}
+
+.nowPlayingBar {
+  background: var(--headerColor) !important;
+  backdrop-filter: var(--blurLarge) saturate(135%);
+  -webkit-backdrop-filter: var(--blurLarge) saturate(135%);
+  border-top: var(--defaultBorder);
+}

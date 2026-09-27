@@ -1,0 +1,59 @@
+.emby-tab-button:hover {
+  color: whitesmoke;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paper-icon-button-light:hover:not(:disabled) {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  .actionSheetMenuItem.emby-button:has(.listItemIcon.material-icons.check[style*=hidden]):hover {
+    background-color: rgba(255, 255, 255, 0.125);
+  }
+  .emby-select-withcolor:hover:not(.emby-select[disabled], :focus),
+  .emby-input:hover:not(:focus),
+  .emby-textarea:hover:not(:focus) {
+    border-color: var(--dimTextColor) !important;
+  }
+  .checkboxContainer:hover .checkboxOutline:not(.multiSelectCheckboxOutline) {
+    border-color: var(--checkboxCheckedBgColor);
+    border-width: var(--borderWidthDouble);
+  }
+  .button-flat:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+  .btnPlay.detailButton:hover {
+    background-color: var(--textColor);
+    color: black;
+  }
+  .alphaPickerButton:hover {
+    color: rgb(255, 255, 255);
+  }
+  .listItem:hover {
+    background: rgba(255, 255, 255, 0.125);
+    backdrop-filter: var(--blurLargest);
+  }
+  .navMenuOption:hover {
+    background: rgba(255, 255, 255, 0.125);
+  }
+  .searchfields-icon:hover,
+  .inputContainer .emby-input-iconbutton:hover {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  #scenesContent .cardScalable:hover {
+    border-color: var(--dimTextColor) !important;
+  }
+  .sectionTitleTextButton:hover {
+    background: transparent !important;
+    color: white !important;
+  }
+  .button-link:hover {
+    color: rgb(243, 243, 243) !important;
+    text-decoration: none;
+  }
+}
+.paper-icon-button-light:active:not(:disabled) {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,17 @@
+{
+    "name": "aspenfin",
+    "description": "A Jellyfin CSS theme for Jellyfin 10.11 and 12+.",
+    "packageManager": "bun@1.3.14",
+    "devDependencies": {
+        "css-declaration-sorter": "^7.4.0",
+        "cssnano": "^8.0.1",
+        "postcss": "^8.5.15",
+        "postcss-cli": "^11.0.1",
+        "sass": "^1.89.2"
+    },
+    "scripts": {
+        "build": "sass src/theme.scss Theme/AspenFin-theme-nightly.css --style=expanded --no-source-map && postcss Theme/AspenFin-theme-nightly.css -o Theme/AspenFin-jellyfin-theme-build-latest-minified.css && sass src/addons/custom-media-covers.scss Theme/assets/add-ons/custom-media-covers-nightly.css --style=expanded --no-source-map && postcss Theme/assets/add-ons/custom-media-covers-nightly.css -o Theme/assets/add-ons/custom-media-covers-latest-min.css && sass src/addons/media-bar-plugin.scss Theme/assets/add-ons/media-bar-plugin-support-nightly.css --style=expanded --no-source-map && postcss Theme/assets/add-ons/media-bar-plugin-support-nightly.css -o Theme/assets/add-ons/media-bar-plugin-support-latest-min.css",
+        "preview": "node tools/preview.js",
+        "clean": "bun -e \"const fs = require('node:fs'); for (const file of ['Theme/AspenFin-theme-nightly.css', 'Theme/AspenFin-jellyfin-theme-build-latest-minified.css', 'Theme/assets/add-ons/custom-media-covers-nightly.css', 'Theme/assets/add-ons/custom-media-covers-latest-min.css', 'Theme/assets/add-ons/media-bar-plugin-support-nightly.css', 'Theme/assets/add-ons/media-bar-plugin-support-latest-min.css']) fs.rmSync(file, { force: true });\""
+    }
+}

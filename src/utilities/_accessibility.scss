@@ -1,0 +1,64 @@
+/* Respect OS-level accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cardHoverScale: 1;
+  }
+
+  /* finish entrance animations instantly but keep their final state */
+  .backdropImageFadeIn,
+  .itemBackdrop,
+  .detailLogo {
+    animation-duration: 0.01ms !important;
+  }
+
+  .card,
+  .cardScalable,
+  .cardImageContainer,
+  .itemSelectionPanel,
+  .headroom,
+  .MuiAppBar-root,
+  .overview-expand.emby-button:after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-hoverable:hover .cardImageContainer {
+    transform: none;
+  }
+}
+
+/* solid surfaces when transparency is unwanted or backdrop blur is unsupported */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --headerColor: rgba(4, 6, 14, 0.98);
+    --drawerColor: #0a0e1a;
+    --surfaceColor: #0c1222;
+    --surfaceRaisedColor: #10172a;
+    --glassBlur: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --headerColor: rgba(4, 6, 14, 0.97);
+    --drawerColor: rgba(10, 14, 26, 0.99);
+    --surfaceColor: rgba(10, 14, 26, 0.98);
+    --surfaceRaisedColor: rgba(16, 23, 40, 0.99);
+  }
+}
+
+/* Windows high contrast / forced colors */
+@media (forced-colors: active) {
+  .cardScalable,
+  .visualCardBox,
+  .dialog,
+  .MuiPopover-paper,
+  .MuiDialog-paper,
+  .MuiDrawer-paper {
+    border: 1px solid CanvasText !important;
+  }
+
+  .MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary {
+    outline: 2px solid Highlight;
+  }
+}

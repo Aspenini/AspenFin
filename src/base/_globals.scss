@@ -1,0 +1,103 @@
+html {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 425;
+  font-style: normal;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* MUI components (Jellyfin 12+ modern layout) set their own font stacks; keep them on Inter */
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-root,
+.MuiFormLabel-root,
+.MuiFormControlLabel-label,
+.MuiFormHelperText-root,
+.MuiChip-root,
+.MuiTooltip-tooltip,
+.MuiListItemText-primary,
+.MuiListItemText-secondary,
+.MuiListSubheader-root,
+.MuiAlert-message,
+.MuiSnackbarContent-message,
+.MuiTableCell-root,
+.MuiAvatar-root {
+  font-family: inherit;
+}
+
+/* Standard scrollbar styling. Jellyfin 12 sets scrollbar-color on every element, which makes
+   Chromium ignore the ::-webkit-scrollbar rules below, so it is overridden here as well. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1b2640 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece {
+  background: transparent;
+  box-shadow: none;
+}
+
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:horizontal,
+::-webkit-scrollbar-thumb:vertical {
+  background: #1b2640;
+  border-radius: 8px;
+  border: 2px solid var(--darkerGradientPoint);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--btnSubmitColor);
+}
+
+::selection {
+  background: var(--activeColorAlpha);
+  color: #fff;
+}
+
+/* keyboard focus ring for desktop pointer users (TV focus styling is handled separately) */
+.layout-desktop :is(a, button, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible:not(.card, .emby-tab-button, .listItem, .navMenuOption, input, textarea, select) {
+  outline: none;
+  box-shadow: var(--focusRing);
+}
+
+body {
+  --primaryItemPageNegativeSpace: 14vh;
+  --secondaryItemPageNegativeSpace: 60vh;
+  --clearLogoBottomSpace: 11em;
+}
+
+select {
+  text-overflow: ellipsis;
+}
+
+.layout-desktop > body:has(> audio[src]) {
+  --primaryItemPageNegativeSpace: calc(14vh + 5em);
+  --secondaryItemPageNegativeSpace: calc(60vh + 5em);
+}
+
+.layout-mobile {
+  --headerColorGradient: var(--headerColorGradientAlt);
+  --blurLargest: blur(12px);
+  --headerBlurMask: linear-gradient(180deg, white 60%, 90%, transparent);
+  --itemColumnGap: 0.5em;
+}
+
+.layout-mobile > body {
+  --secondaryItemPageNegativeSpace: 45vh;
+}
+
+/* narrow windows behave like phones even on desktop browsers (the modern layout is responsive) */
+@media (max-width: 40em) {
+  :root {
+    --itemColumnGap: 0.5em;
+    --modernToolbarHeight: 52px;
+  }
+}

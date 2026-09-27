@@ -1,0 +1,111 @@
+/* Jellyfin 12+ builds its UI (modern layout app bar, library toolbar, menus, dialogs, form controls)
+   on MUI CSS variables and derives every built-in theme from them. Mapping the AspenFin palette onto
+   these variables themes all of those surfaces at once.
+   ":root[data-theme]" outranks the built-in color schemes ([data-theme="dark"], [data-theme="light"], ...)
+   so AspenFin stays consistent no matter which base theme a user picked in their display settings. */
+:root,
+:root[data-theme] {
+  --jf-palette-primary-main: rgb(77, 159, 255);
+  --jf-palette-primary-light: rgb(111, 180, 255);
+  --jf-palette-primary-dark: rgb(31, 111, 235);
+  --jf-palette-primary-contrastText: #fff;
+  --jf-palette-primary-mainChannel: 77 159 255;
+  --jf-palette-primary-lightChannel: 111 180 255;
+  --jf-palette-primary-darkChannel: 31 111 235;
+  --jf-palette-primary-contrastTextChannel: 255 255 255;
+
+  --jf-palette-secondary-main: rgb(77, 159, 255);
+  --jf-palette-secondary-light: rgb(111, 180, 255);
+  --jf-palette-secondary-dark: rgb(31, 111, 235);
+  --jf-palette-secondary-contrastText: #fff;
+  --jf-palette-secondary-mainChannel: 77 159 255;
+  --jf-palette-secondary-lightChannel: 111 180 255;
+  --jf-palette-secondary-darkChannel: 31 111 235;
+  --jf-palette-secondary-contrastTextChannel: 255 255 255;
+
+  --jf-palette-error-main: rgb(217, 84, 84);
+  --jf-palette-error-light: rgb(232, 121, 121);
+  --jf-palette-error-dark: rgb(169, 29, 29);
+  --jf-palette-error-contrastText: #fff;
+  --jf-palette-error-mainChannel: 217 84 84;
+  --jf-palette-error-lightChannel: 232 121 121;
+  --jf-palette-error-darkChannel: 169 29 29;
+
+  --jf-palette-success-main: rgb(34, 197, 94);
+  --jf-palette-success-mainChannel: 34 197 94;
+  --jf-palette-info-main: rgb(111, 180, 255);
+  --jf-palette-info-dark: rgb(31, 111, 235);
+  --jf-palette-info-mainChannel: 111 180 255;
+
+  --jf-palette-background-default: #03050b;
+  --jf-palette-background-paper: #0c1222;
+  --jf-palette-background-defaultChannel: 3 5 11;
+  --jf-palette-background-paperChannel: 12 18 34;
+
+  --jf-palette-text-primary: #e6ebf5;
+  --jf-palette-text-secondary: #8b97b0;
+  --jf-palette-text-disabled: rgba(230, 235, 245, 0.38);
+  --jf-palette-text-icon: rgba(230, 235, 245, 0.6);
+  --jf-palette-text-primaryChannel: 230 235 245;
+  --jf-palette-text-secondaryChannel: 139 151 176;
+
+  --jf-palette-divider: rgba(120, 150, 210, 0.16);
+  --jf-palette-dividerChannel: 120 150 210;
+
+  --jf-palette-action-active: #e6ebf5;
+  --jf-palette-action-activeChannel: 230 235 245;
+  --jf-palette-action-hover: rgba(160, 190, 255, 0.08);
+  --jf-palette-action-hoverOpacity: 0.08;
+  --jf-palette-action-selected: rgba(77, 159, 255, 0.16);
+  --jf-palette-action-selectedChannel: 77 159 255;
+  --jf-palette-action-selectedOpacity: 0.16;
+  --jf-palette-action-focus: rgba(77, 159, 255, 0.2);
+  --jf-palette-action-focusOpacity: 0.2;
+  --jf-palette-action-disabled: rgba(230, 235, 245, 0.3);
+  --jf-palette-action-disabledBackground: rgba(160, 190, 255, 0.08);
+
+  --jf-palette-AppBar-defaultBg: rgba(4, 6, 14, 0.82);
+  --jf-palette-AppBar-darkBg: rgba(4, 6, 14, 0.82);
+  --jf-palette-AppBar-darkColor: #e6ebf5;
+  --jf-palette-AppBar-transparentBg: transparent;
+  --jf-palette-AppBar-gradient: none;
+  --jf-palette-Button-inheritContainedBg: #121a2c;
+  --jf-palette-Button-inheritContainedHoverBg: #1a2540;
+  --jf-palette-Chip-defaultBorder: rgba(120, 150, 210, 0.25);
+  --jf-palette-Chip-defaultIconColor: #8b97b0;
+  --jf-palette-FilledInput-bg: #121a2c;
+  --jf-palette-FilledInput-hoverBg: #16203a;
+  --jf-palette-FilledInput-disabledBg: rgba(18, 26, 44, 0.5);
+  --jf-palette-FilledInput-borderColor: rgba(111, 180, 255, 0.25);
+  --jf-palette-LinearProgress-primaryBg: rgba(77, 159, 255, 0.2);
+  --jf-palette-Slider-primaryTrack: rgba(77, 159, 255, 0.3);
+  --jf-palette-SnackbarContent-bg: rgba(16, 23, 40, 0.96);
+  --jf-palette-SnackbarContent-color: #e6ebf5;
+  --jf-palette-Switch-defaultColor: #c3cde0;
+  --jf-palette-TableCell-border: rgba(120, 150, 210, 0.12);
+  --jf-palette-Tooltip-bg: rgba(16, 23, 40, 0.96);
+  --jf-palette-Alert-infoFilledBg: rgb(31, 111, 235);
+  --jf-palette-Alert-infoFilledColor: #fff;
+  --jf-palette-Skeleton-bg: rgba(160, 190, 255, 0.08);
+
+  /* MUI tints elevated dark surfaces with white overlays; AspenFin surfaces carry their own tint */
+  --jf-overlays-1: none;
+  --jf-overlays-2: none;
+  --jf-overlays-3: none;
+  --jf-overlays-4: none;
+  --jf-overlays-6: none;
+  --jf-overlays-8: none;
+  --jf-overlays-12: none;
+  --jf-overlays-16: none;
+  --jf-overlays-24: none;
+
+  --jf-shape-borderRadius: 10px;
+  --jf-card-borderRadius: var(--largeRadius);
+
+  --jf-font-button: 600 0.875rem/1.75 "Inter", sans-serif;
+  --jf-font-body1: 425 1rem/1.5 "Inter", sans-serif;
+  --jf-font-body2: 425 0.875rem/1.43 "Inter", sans-serif;
+  --jf-font-h1: 700 1.8rem/1.167 "Inter", sans-serif;
+  --jf-font-h2: 650 1.5rem/1.2 "Inter", sans-serif;
+  --jf-font-h3: 600 1.17rem/1.167 "Inter", sans-serif;
+}

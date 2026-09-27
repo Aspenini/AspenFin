@@ -1,0 +1,167 @@
+.subtitleEditor-dropZone,
+.imageEditor-dropZone,
+.lyricsEditor-dropZone {
+  border-radius: var(--largeRadius);
+}
+
+.formDialogHeaderTitle {
+  margin-inline-start: 0 !important;
+  margin-inline-end: 0 !important;
+  text-align: center;
+  padding: 0 0.5em !important;
+}
+
+.formDialogFooter:not(.formDialogFooter-clear.formDialogFooter-flex) > .formDialogFooterItem {
+  -webkit-flex-basis: 6em;
+  flex-basis: 6em;
+}
+
+.collapseContent {
+  background-color: unset !important;
+  backdrop-filter: unset !important;
+}
+
+.selectionCommandsPanel {
+  background: var(--lighterGradientPoint);
+  border-bottom: var(--defaultBorder);
+  backdrop-filter: var(--blurLarge);
+  height: 3.5em;
+  padding-top: var(--safeAreaTop);
+}
+
+.selectionCommandsPanel > h1 {
+  font-size: large;
+}
+
+.itemSelectionPanel {
+  border: unset;
+  background-color: transparent;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+  border-radius: var(--smallerRadius) !important;
+  box-shadow: inset 0em 7em 10em 20px rgba(0, 0, 0, 0.8);
+  background: transparent;
+  border-color: white;
+  border-style: solid;
+  border-width: var(--borderWidthDouble);
+  outline: none;
+}
+
+@supports (display: revert) {
+  .emby-checkbox:checked + span + .checkboxOutline {
+    outline: solid var(--borderWidth) white;
+  }
+}
+.checkboxOutline {
+  top: unset;
+  height: 1.3em;
+  width: 1.3em;
+  border-radius: var(--smallerRadius);
+}
+
+.itemSelectionPanel .material-icons.check:before {
+  font-size: 4em;
+  color: #ffffff;
+  padding: 0.25em;
+}
+
+.cardText-first + .itemSelectionPanel > .checkboxContainer {
+  height: calc(100% - 1.75em);
+}
+
+.overflowBackdropCard .cardText-first + .itemSelectionPanel > .checkboxContainer {
+  height: 100%;
+}
+
+.checkboxContainer .emby-checkbox:checked + span + .checkboxOutline.multiSelectCheckboxOutline {
+  border-radius: var(--largeRadius) !important;
+}
+
+#castCollapsible .checkboxContainer .emby-checkbox:checked + span + .checkboxOutline.multiSelectCheckboxOutline,
+#guestCastContent .checkboxContainer .emby-checkbox:checked + span + .checkboxOutline.multiSelectCheckboxOutline {
+  border-radius: 50% !important;
+}
+
+.cardPadder {
+  text-align: center;
+}
+
+#castCollapsible .cardPadder .cardImageIcon,
+#guestCastContent .cardPadder .cardImageIcon {
+  display: none;
+}
+
+.cardText-secondary + .itemSelectionPanel > .checkboxContainer,
+.cardText.cardTextCentered:not(.cardText-secondary, .cardText-first) + .itemSelectionPanel > .checkboxContainer {
+  height: calc(100% - 3em);
+}
+
+.cardFooter + .itemSelectionPanel > .checkboxContainer,
+.cardScalable + .itemSelectionPanel > .checkboxContainer {
+  height: 100%;
+}
+
+.checkboxOutline.multiSelectCheckboxOutline {
+  border-radius: var(--largeRadius);
+  border-width: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.checkboxOutline:not(.multiSelectCheckboxOutline) .checkboxIcon {
+  font-size: 0.9em;
+  font-weight: 900;
+}
+
+.checkboxOutline:not(.multiSelectCheckboxOutline) {
+  border: solid gray var(--borderWidth);
+  background-color: white;
+  transition: all 0.125s;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline:not(.multiSelectCheckboxOutline) {
+  box-shadow: none;
+  background: var(--checkboxCheckedBgColor);
+  border: var(--defaultLighterBorder);
+}
+
+.emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+  border-color: var(--highlightOutlineColor) !important;
+  outline: none;
+}
+
+.emby-checkbox:focus + span + .checkboxOutline {
+  border-color: var(--highlightOutlineColor) !important;
+  outline: none;
+}
+
+@supports (display: revert) {
+  .emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+    outline: var(--borderWidth) solid gray;
+    outline-offset: calc(-2.5 * var(--borderWidth));
+  }
+  .emby-checkbox:focus + span + .checkboxOutline {
+    border-color: white !important;
+    outline: var(--borderWidth) solid var(--highlightOutlineColor);
+  }
+}
+.cardIndicators {
+  -webkit-align-items: center;
+  align-items: center;
+  top: 0.5em;
+}
+
+[dir=ltr] .cardIndicators {
+  right: 0.5em;
+}
+
+.layout-mobile .cardIndicators {
+  top: 0.45em;
+  right: 0.5em;
+}
+
+.indicator {
+  border: solid rgba(124, 124, 124, 0.5) var(--borderWidth);
+  border-radius: 100em;
+}

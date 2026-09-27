@@ -1,0 +1,273 @@
+.cardImageIcon {
+  color: var(--borderColor);
+}
+
+.cardPadder .cardImageIcon {
+  color: var(--selectorBackgroundColorAlpha);
+}
+
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+  border-color: white !important;
+}
+
+.mdl-radio__focus-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__outer-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__inner-circle {
+  background: var(--uiAccentColor);
+  color: var(--uiAccentColor);
+}
+
+.emby-button {
+  gap: 1ch;
+}
+
+.emby-button.show-focus:focus,
+.paper-icon-button-light.show-focus:focus,
+.emby-tabs .emby-button.show-focus:focus {
+  background-color: var(--highlightOutlineColor) !important;
+  color: #fff !important;
+}
+
+.emby-tabs .emby-button.show-focus:focus {
+  outline: none !important;
+}
+
+[dir=ltr] .itemsContainer > .card > .cardBox {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cardBox-bottompadded {
+  margin-bottom: 0.5em !important;
+}
+
+@media (max-width: 50em) {
+  .cardBox-bottompadded {
+    margin-bottom: 0.25em !important;
+  }
+}
+.vertical-wrap:not(.centered),
+.vertical-wrap.padded-right-withalphapicker,
+.padded-right-withalphapicker > .vertical-wrap {
+  justify-content: flex-start !important;
+}
+
+#episodesTab > .vertical-wrap,
+#studiosTab > .vertical-wrap,
+#channelsTab > .vertical-wrap,
+#recordingsTab > .vertical-wrap,
+#genresTab > .vertical-wrap {
+  justify-content: center !important;
+}
+
+.countIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator {
+  background: var(--indicatorColor);
+  border: var(--defaultLighterBorder);
+}
+
+.layout-mobile .indicator {
+  font-size: 70%;
+}
+
+.cardScalable {
+  border-radius: var(--largeRadius);
+  border: var(--darkerBorderColor) solid var(--borderWidthDouble) !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 0.25em 0 rgba(0, 0, 0, 0.4);
+  transition: transform 200ms var(--easeOut), box-shadow 200ms var(--easeOut), border-color 200ms var(--easeOut);
+}
+
+/* Jellyfin 12 rounds the inner card layers with --jf-card-borderRadius; inside a footer box the
+   image must stay square so it meets the footer without a gap */
+.visualCardBox .cardImageContainer,
+.visualCardBox .cardContent,
+.visualCardBox .cardPadder,
+.visualCardBox .blurhash-canvas,
+.visualCardBox .cardOverlayContainer {
+  border-radius: 0;
+}
+
+@supports (aspect-ratio: 1/1) {
+  #castCollapsible .cardScalable,
+  #guestCastContent .cardScalable {
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+  }
+}
+#castCollapsible .cardContent.cardImageContainer,
+#guestCastContent .cardContent.cardImageContainer {
+  background-position-y: 33%;
+}
+
+.layout-mobile .cardScalable {
+  border: var(--defaultBorder) !important;
+}
+
+.visualCardBox,
+.paperList {
+  background-color: var(--headerColor) !important;
+  border-radius: var(--largeRadius) !important;
+  border: var(--defaultBorder) !important;
+  box-shadow: unset !important;
+  overflow: hidden;
+}
+
+.layout-desktop .visualCardBox {
+  border-width: var(--borderWidthDouble) !important;
+}
+
+.visualCardBox .cardScalable {
+  border-width: 0 0 var(--borderWidth) 0 !important;
+  border-radius: 0 !important;
+  border-color: var(--darkerBorderColor) !important;
+}
+
+.cardImageContainer {
+  transition: transform 0.375s;
+}
+
+.card.squareCard[data-type=TvChannel] .cardImageContainer.cardContent {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.cardImageContainer > .cardDefaultText {
+  font-size: 2em;
+  padding-top: 1.5em;
+  color: transparent;
+  white-space: pre;
+}
+
+.cardImageContainer > .cardDefaultText::before {
+  content: "?\a";
+  color: var(--borderColor);
+}
+
+.card-hoverable:hover .cardScalable,
+.card-hoverable:hover .visualCardBox {
+  border-color: rgba(230, 235, 245, 0.9) !important;
+}
+
+.card-hoverable:hover .cardScalable {
+  box-shadow: 0 0.9em 1.6em -0.9em rgba(0, 0, 0, 0.85), 0 0 1.25em -0.5em var(--accentGlow);
+}
+
+.card-hoverable:hover .visualCardBox .cardScalable {
+  border-color: var(--darkerBorderColor) !important;
+}
+
+.card-hoverable:hover .cardImageContainer {
+  transform: scale(1.025);
+}
+
+.card-hoverable .itemSelectionPanel {
+  transition: transform 0.125s;
+}
+
+.card-hoverable:hover .cardScalable,
+.card-hoverable:hover .itemSelectionPanel {
+  transform: scale(var(--cardHoverScale));
+}
+
+.card-hoverable .cardScalable:active {
+  transition: transform 0.075s;
+  transform: scale(1);
+}
+
+.cardScalable:has(.cardOverlayButton-hover:hover) > .cardImageContainer {
+  transform: scale(1);
+}
+
+.cardOverlayContainer {
+  transition: opacity 0.3s var(--easeOut), backdrop-filter 0.3s var(--easeOut);
+  background: linear-gradient(0deg, rgba(1, 2, 4, 0.55), transparent 55%), rgba(255, 255, 255, 0.04);
+}
+
+.cardBox:not(.visualCardBox) .cardPadder {
+  background-color: var(--lighterGradientPoint);
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+  left: unset;
+  margin-left: unset;
+  margin-top: unset;
+  top: unset;
+  left: calc(var(--overlayPlayButtonPosition) - 1.5em);
+  bottom: calc(var(--overlayPlayButtonPosition) - 1.5em);
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary,
+.listItemImageButton,
+.layout-mobile .cardOverlayButton-br:not([data-action=menu]) > .cardOverlayButtonIcon {
+  background-color: var(--btnMiniPlayColor) !important;
+  color: white;
+  border: var(--defaultLighterBorder);
+  border-color: var(--btnMiniPlayBorderColor);
+  font-size: 75%;
+  box-shadow: var(--shadow);
+  z-index: 2;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary:hover,
+.listItemImageButton:hover {
+  color: white;
+}
+
+.layout-desktop .cardOverlayButton-br,
+[dir=ltr].layout-desktop .cardOverlayButton-br {
+  bottom: 1.2em;
+  right: 0.7em;
+  z-index: 1;
+  font-size: 0.8em;
+}
+
+.layout-desktop .cardOverlayButton-br > button {
+  color: white;
+  display: var(--extraCardButtonsVisibility);
+  text-shadow: var(--shadow);
+}
+
+.cardOverlayButton-br .cardOverlayButton-hover[data-action=menu],
+.layout-desktop .listItemButton[data-action=menu] {
+  display: var(--menuButtonVisibility);
+}
+
+.layout-mobile .cardOverlayButton {
+  padding: 1em;
+  font-size: 60%;
+}
+
+.layout-mobile .cardOverlayButton-br,
+[dir=ltr] .layout-mobile .cardOverlayButton-br {
+  /* bottom: 0.25em;
+  right: 0.25em; */
+  display: var(--miniOverlayButtonVisibility);
+}
+
+.layout-mobile .portraitCard .cardOverlayButton-br:not([data-action=menu]),
+.layout-mobile .backdropCard .cardOverlayButton-br:not([data-action=menu]) {
+  display: none;
+}
+
+.layout-mobile .cardOverlayButton-br[data-action=menu] > .cardOverlayButtonIcon {
+  background-color: transparent !important;
+  color: white;
+  border: none;
+  text-shadow: 1px 1px 0.1em black;
+  color: white;
+}
+
+.cardOverlayContainer:has(> button:hover) {
+  backdrop-filter: var(--blurDefault);
+}
+
+.listViewUserDataButtons {
+  font-size: small;
+}
+
+.layout-mobile .listViewUserDataButtons {
+  flex-direction: column;
+  font-size: x-small;
+}

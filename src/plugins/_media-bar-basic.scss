@@ -1,0 +1,36 @@
+/* basic styling for the Media Bar Plugin - start
+for extended styling, use the add-on */
+#slides-container {
+  top: calc(-0.5 * var(--appBarHeight));
+}
+
+/* Jellyfin 12+ modern layout: slides live inside #homeTab in the page flow */
+#homeTab > #slides-container {
+  top: auto;
+}
+
+.backdrop-overlay {
+  background: linear-gradient(var(--lighterGradientPoint), var(--gradientPointAlpha), 60%, var(--darkerGradientPointAlpha));
+}
+
+.plot {
+  color: var(--textColor);
+  text-shadow: 1px 1px var(--lighterGradientPointAlpha);
+}
+
+.button-container {
+  align-items: center;
+}
+
+.favorite-button {
+  background: none;
+  color: var(--textColor);
+}
+
+.detail-button:hover,
+.favorite-button:hover {
+  background: var(--dimTextColor);
+  color: black;
+}
+
+/* basic styling for the Media Bar Plugin - end */

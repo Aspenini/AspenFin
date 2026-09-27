@@ -1,0 +1,38 @@
+/*! AspenFin Theme for Jellyfin by Aspenini - supports Jellyfin 10.11 and 12+ (modern, legacy and TV layouts) */
+
+/* Add-ons: Uncomment to enable */
+/* @import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css"); */
+/* @import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css"); */
+
+@use "abstracts/variables";
+@use "base/palette-bridge";
+@use "base/globals";
+@use "base/fonts";
+@use "base/icons";
+@use "layout/footer";
+@use "components/cards";
+@use "components/episode-grid";
+@use "components/card-grid";
+@use "pages/detail";
+@use "pages/backgrounds";
+@use "components/sliders";
+@use "layout/sidebar";
+@use "plugins/jellyfin-enhanced";
+@use "components/forms";
+@use "components/buttons";
+@use "components/lists";
+@use "plugins/jellyfin-enhanced-detail";
+@use "layout/header";
+@use "components/tabs";
+@use "components/inputs";
+@use "pages/live-tv";
+@use "pages/login";
+@use "pages/music";
+@use "layout/app-bar";
+@use "layout/header-blur";
+@use "components/mui";
+@use "layout/modern-app-bar";
+@use "utilities/tv-performance";
+@use "plugins/media-bar-basic";
+@use "utilities/responsive";
+@use "utilities/accessibility";
