@@ -49,7 +49,7 @@
 }
 
 .guide-channelHeaderCell:focus {
-  background-color: var(--highlightOutlineColor) !important;
+  background-color: var(--accentDeep) !important;
 }
 
 .programCell:focus {
@@ -57,7 +57,7 @@
 }
 
 .programCell:focus > .guideProgramName {
-  background-color: var(--highlightOutlineColor);
+  background-color: var(--accentDeep);
 }
 
 .emby-select-iconbutton {

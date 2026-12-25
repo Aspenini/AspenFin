@@ -1,5 +1,5 @@
 .cardImageIcon {
-  color: var(--borderColor);
+  color: var(--placeholderIconColor);
 }
 
 .cardPadder .cardImageIcon {
@@ -25,8 +25,19 @@
 .emby-button.show-focus:focus,
 .paper-icon-button-light.show-focus:focus,
 .emby-tabs .emby-button.show-focus:focus {
-  background-color: var(--highlightOutlineColor) !important;
+  background-color: var(--accentDeep) !important;
   color: #fff !important;
+}
+
+/* multi-select toolbar and TV dropdowns: stock Jellyfin puts white on the plain accent */
+.selectionCommandsPanel,
+.emby-select-tv-withcolor:focus {
+  background-color: var(--accentDeep) !important;
+}
+
+.selectionCommandsPanel .paper-icon-button-light:not(:disabled):hover,
+.selectionCommandsPanel .paper-icon-button-light:not(:disabled):focus {
+  background-color: var(--accentDeeper);
 }
 
 .emby-tabs .emby-button.show-focus:focus {

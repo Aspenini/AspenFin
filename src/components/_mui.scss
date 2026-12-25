@@ -102,7 +102,7 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 
 .MuiMenuItem-root.Mui-selected:hover,
 .MuiMenuItem-root.Mui-selected.Mui-focusVisible {
-  background-color: rgba(77, 159, 255, 0.24);
+  background-color: var(--accentSoftHover);
 }
 
 .MuiMenuItem-root.Mui-focusVisible {

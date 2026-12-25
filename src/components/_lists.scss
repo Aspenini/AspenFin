@@ -114,7 +114,11 @@
 }
 
 .listItem:focus {
-  background: var(--highlightOutlineColor);
+  background: var(--accentDeep);
+}
+
+.listItem:focus .listItemBodyText {
+  color: #fff;
 }
 
 .listItem:active,
@@ -163,7 +167,7 @@
     margin: 0 0.45em 0 0.45em !important;
 } */
 .actionSheetMenuItem:has(.listItemIcon.check) {
-  background-color: var(--activeColor);
+  background-color: var(--accentDeep);
 }
 
 .actionSheetMenuItem:has(.listItemIcon.check) .listItemBodyText {
@@ -198,7 +202,7 @@
 }
 
 .navMenuOption-selected {
-  background-color: var(--activeColor) !important;
+  background-color: var(--accentDeep) !important;
 }
 
 #itemDetailPage .detailSection {

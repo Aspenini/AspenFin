@@ -80,7 +80,7 @@
 }
 
 .MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary:hover {
-  background-color: rgba(77, 159, 255, 0.22);
+  background-color: var(--accentSoftHover);
 }
 
 /* search, cast, SyncPlay and drawer buttons */
@@ -145,6 +145,29 @@
   height: 1.75rem;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* "Reset filters", next to the item count while a filter is active (12.2+) */
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root .MuiChip-root + .MuiButton-textPrimary {
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  color: var(--accentLight);
+  font-size: 0.8rem;
+  line-height: 1.75rem;
+  white-space: nowrap;
+  background-color: var(--accentSoft);
+  border-radius: var(--pillRadius);
+  box-shadow: inset 0 0 0 var(--borderWidth) var(--accentRing);
+  transition: background-color var(--transitionFast), color var(--transitionFast);
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root .MuiChip-root + .MuiButton-textPrimary:hover {
+  color: #fff;
+  background-color: var(--accentSoftHover);
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root .MuiChip-root + .MuiButton-textPrimary.Mui-focusVisible {
+  box-shadow: var(--focusRing);
 }
 
 /* play all / shuffle / queue: one accent pill */
@@ -277,7 +300,7 @@
 .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected,
 .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected:hover {
   color: #fff;
-  background-color: var(--uiAccentColor);
+  background-color: var(--accentDeep);
 }
 
 /* ---- small screens ---- */

@@ -5,18 +5,18 @@
    so AspenFin stays consistent no matter which base theme a user picked in their display settings. */
 :root,
 :root[data-theme] {
-  --jf-palette-primary-main: rgb(77, 159, 255);
-  --jf-palette-primary-light: rgb(111, 180, 255);
-  --jf-palette-primary-dark: rgb(31, 111, 235);
+  --jf-palette-primary-main: var(--uiAccentColor);
+  --jf-palette-primary-light: var(--accentLight);
+  --jf-palette-primary-dark: var(--accentDeep);
   --jf-palette-primary-contrastText: #fff;
   --jf-palette-primary-mainChannel: 77 159 255;
   --jf-palette-primary-lightChannel: 111 180 255;
   --jf-palette-primary-darkChannel: 31 111 235;
   --jf-palette-primary-contrastTextChannel: 255 255 255;
 
-  --jf-palette-secondary-main: rgb(77, 159, 255);
-  --jf-palette-secondary-light: rgb(111, 180, 255);
-  --jf-palette-secondary-dark: rgb(31, 111, 235);
+  --jf-palette-secondary-main: var(--uiAccentColor);
+  --jf-palette-secondary-light: var(--accentLight);
+  --jf-palette-secondary-dark: var(--accentDeep);
   --jf-palette-secondary-contrastText: #fff;
   --jf-palette-secondary-mainChannel: 77 159 255;
   --jf-palette-secondary-lightChannel: 111 180 255;
@@ -56,7 +56,7 @@
   --jf-palette-action-activeChannel: 230 235 245;
   --jf-palette-action-hover: rgba(160, 190, 255, 0.08);
   --jf-palette-action-hoverOpacity: 0.08;
-  --jf-palette-action-selected: rgba(77, 159, 255, 0.16);
+  --jf-palette-action-selected: var(--accentSoft);
   --jf-palette-action-selectedChannel: 77 159 255;
   --jf-palette-action-selectedOpacity: 0.16;
   --jf-palette-action-focus: rgba(77, 159, 255, 0.2);
@@ -76,7 +76,7 @@
   --jf-palette-FilledInput-bg: #121a2c;
   --jf-palette-FilledInput-hoverBg: #16203a;
   --jf-palette-FilledInput-disabledBg: rgba(18, 26, 44, 0.5);
-  --jf-palette-FilledInput-borderColor: rgba(111, 180, 255, 0.25);
+  --jf-palette-FilledInput-borderColor: var(--lighterBorderColor);
   --jf-palette-LinearProgress-primaryBg: rgba(77, 159, 255, 0.2);
   --jf-palette-Slider-primaryTrack: rgba(77, 159, 255, 0.3);
   --jf-palette-SnackbarContent-bg: rgba(16, 23, 40, 0.96);
@@ -108,4 +108,22 @@
   --jf-font-h1: 700 1.8rem/1.167 "Inter", sans-serif;
   --jf-font-h2: 650 1.5rem/1.2 "Inter", sans-serif;
   --jf-font-h3: 600 1.17rem/1.167 "Inter", sans-serif;
+}
+
+/* MUI builds translucent shades as rgba(<channels> / <opacity>). With relative colors the channels can
+   follow --uiAccentColor: "from <color> r g b" slots into the same place as "77 159 255". */
+@supports (color: rgba(from red r g b / 0.5)) {
+  :root,
+  :root[data-theme] {
+    --jf-palette-primary-mainChannel: from var(--uiAccentColor) r g b;
+    --jf-palette-primary-lightChannel: from var(--accentLight) r g b;
+    --jf-palette-primary-darkChannel: from var(--accentDeep) r g b;
+    --jf-palette-secondary-mainChannel: from var(--uiAccentColor) r g b;
+    --jf-palette-secondary-lightChannel: from var(--accentLight) r g b;
+    --jf-palette-secondary-darkChannel: from var(--accentDeep) r g b;
+    --jf-palette-action-selectedChannel: from var(--uiAccentColor) r g b;
+    --jf-palette-action-focus: rgb(from var(--uiAccentColor) r g b / 0.2);
+    --jf-palette-LinearProgress-primaryBg: rgb(from var(--uiAccentColor) r g b / 0.2);
+    --jf-palette-Slider-primaryTrack: rgb(from var(--uiAccentColor) r g b / 0.3);
+  }
 }

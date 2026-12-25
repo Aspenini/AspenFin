@@ -5,15 +5,19 @@
   /* ------------------------------------------------------------------
      Palette - Abyss Blue
      ------------------------------------------------------------------ */
-  --accent: 77, 159, 255;
-  /* space-separated channels for modern rgb(r g b / a) syntax */
-  --accentRgb: 77 159 255;
+  /* the one color to change for a different accent; everything below follows it (see the @supports block
+     at the end of this file) */
+  --uiAccentColor: rgb(77, 159, 255);
   --accentLight: rgb(111, 180, 255);
+  /* fill behind white text and icons: at least 4.5:1 against white */
   --accentDeep: rgb(31, 111, 235);
+  --accentDeeper: rgb(25, 91, 193);
+  --accentDeepGlow: rgba(31, 111, 235, 0.16);
   --accentSoft: rgba(77, 159, 255, 0.16);
+  --accentSoftHover: rgba(77, 159, 255, 0.24);
   --accentSofter: rgba(77, 159, 255, 0.08);
   --accentRing: rgba(111, 180, 255, 0.4);
-  --accentGradient: linear-gradient(135deg, var(--uiAccentColor), var(--btnSubmitColor));
+  --accentGradient: linear-gradient(135deg, var(--btnSubmitColor), var(--accentDeeper));
 
   --darkerGradientPoint: #010204;
   --darkerGradientPointAlpha: rgba(1, 2, 4, 0.9);
@@ -28,15 +32,14 @@
   --selectorBackgroundColor: #121a2c;
   --selectorBackgroundColorAlpha: rgba(18, 26, 44, 0.66);
   --activeColorAlpha: rgba(77, 159, 255, 0.9);
-  --activeColor: rgb(77, 159, 255);
-  --osdSeekBarPlayedColor: rgb(77, 159, 255);
+  --activeColor: var(--uiAccentColor);
+  --osdSeekBarPlayedColor: var(--uiAccentColor);
   --osdSeekBarBufferedColorAlpha: rgba(139, 151, 176, 0.35);
   --osdSeekBarThumbColor: var(--textColor);
   --tableBodyColor: #0a0e1a;
-  --uiAccentColor: rgb(77, 159, 255);
-  --uiAccentColorHover: rgb(111, 180, 255);
-  --btnMiniPlayColor: rgb(31, 111, 235);
-  --btnMiniPlayBorderColor: rgb(111, 180, 255);
+  --uiAccentColorHover: var(--accentLight);
+  --btnMiniPlayColor: var(--accentDeep);
+  --btnMiniPlayBorderColor: var(--accentLight);
 
   /* surfaces (glass panels, menus, dialogs) */
   --surfaceColor: rgba(10, 14, 26, 0.9);
@@ -49,12 +52,12 @@
   /* Base component colors */
   --btnDeleteColor: rgb(169, 29, 29);
   --btnDeleteBorderColor: rgb(217, 84, 84);
-  --btnSubmitColor: rgb(31, 111, 235);
-  --btnSubmitBorderColor: rgb(111, 180, 255);
-  --checkboxCheckedBgColor: rgb(77, 159, 255);
-  --highlightOutlineColor: rgb(77, 159, 255);
+  --btnSubmitColor: var(--accentDeep);
+  --btnSubmitBorderColor: var(--accentLight);
+  --checkboxCheckedBgColor: var(--accentDeep);
+  --highlightOutlineColor: var(--uiAccentColor);
   --indicatorColor: rgba(55, 55, 55, 0.85);
-  --playedIndicatorColor: rgb(34, 197, 94);
+  --playedIndicatorColor: rgb(21, 145, 66);
   --accentGlow: rgba(77, 159, 255, 0.4);
   --inputFocusGlow: rgba(77, 159, 255, 0.16);
   --defaultBorder: var(--borderWidth) solid var(--borderColor);
@@ -63,7 +66,8 @@
   /* dark theme based text colors */
   --textColor: #e6ebf5;
   --dimTextColor: #8b97b0;
-  --mutedTextColor: #5d6880;
+  --mutedTextColor: #7a86a0;
+  --placeholderIconColor: #667390;
 
   /* ------------------------------------------------------------------
      Textures
@@ -173,4 +177,29 @@
   --resumeCardScale: 1;
   /* scale applied to a card while hovered with a mouse; use 1 to disable the lift effect */
   --cardHoverScale: 1.02;
+}
+
+/* Derive every accent shade from --uiAccentColor, so overriding that one variable recolors the whole theme.
+   Browsers without relative colors (older TVs) keep the static blue shades above. */
+@supports (color: color(from red srgb-linear r g b)) {
+  :root {
+    --accentLight: color-mix(in srgb, var(--uiAccentColor) 81%, white);
+    --accentDeepBase: oklch(from var(--uiAccentColor) min(l, 0.5686) calc(c * 1.2436) calc(h + 5.54));
+    /* luminance is capped at 0.18, which keeps white text at 4.5:1 or better on any accent */
+    --accentDeepScale: min(1, 0.18 / max(0.001, 0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1)));
+    --accentDeep: color(from var(--accentDeepBase) srgb-linear calc(clamp(0, r, 1) * var(--accentDeepScale)) calc(clamp(0, g, 1) * var(--accentDeepScale)) calc(clamp(0, b, 1) * var(--accentDeepScale)));
+    --accentDeeper: color-mix(in srgb, var(--accentDeep) 82%, black);
+    --accentDeepGlow: rgb(from var(--accentDeep) r g b / 0.16);
+    --accentSoft: rgb(from var(--uiAccentColor) r g b / 0.16);
+    --accentSoftHover: rgb(from var(--uiAccentColor) r g b / 0.24);
+    --accentSofter: rgb(from var(--uiAccentColor) r g b / 0.08);
+    --accentRing: rgb(from var(--accentLight) r g b / 0.4);
+    --accentGlow: rgb(from var(--uiAccentColor) r g b / 0.4);
+    --inputFocusGlow: rgb(from var(--uiAccentColor) r g b / 0.16);
+    --gradientPointAlpha: rgb(from var(--uiAccentColor) r g b / 0.08);
+    --activeColorAlpha: rgb(from var(--uiAccentColor) r g b / 0.9);
+    --lighterBorderColor: rgb(from var(--accentLight) r g b / 0.25);
+    --backgroundAbyssGlow: radial-gradient(1100px 650px at 82% -15%, rgb(from var(--accentDeep) r g b / 0.1), transparent 60%),
+      radial-gradient(800px 500px at 0% 115%, rgb(from var(--uiAccentColor) r g b / 0.06), transparent 55%);
+  }
 }

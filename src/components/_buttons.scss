@@ -213,7 +213,8 @@ div[data-role=controlgroup] a.ui-btn-active {
 }
 
 .button-submit {
-  background: linear-gradient(135deg, var(--uiAccentColor), var(--btnSubmitColor)) !important;
+  color: #fff;
+  background: var(--accentGradient) !important;
   border: solid var(--btnSubmitBorderColor) var(--borderWidth) !important;
   box-shadow: 0 6px 18px -8px var(--accentGlow);
 }

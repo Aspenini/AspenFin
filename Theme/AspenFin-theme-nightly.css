@@ -1,7 +1,7 @@
 /*! AspenFin Theme for Jellyfin by Aspenini - supports Jellyfin 10.11 and 12+ (modern, legacy and TV layouts) */
 /* Add-ons: Uncomment to enable */
-/* @import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css"); */
-/* @import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css"); */
+/* @import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css"); */
+/* @import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/assets/add-ons/custom-media-covers-latest-min.css"); */
 /* Inter Font Family */
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 :root {
@@ -10,15 +10,19 @@
   /* ------------------------------------------------------------------
      Palette - Abyss Blue
      ------------------------------------------------------------------ */
-  --accent: 77, 159, 255;
-  /* space-separated channels for modern rgb(r g b / a) syntax */
-  --accentRgb: 77 159 255;
+  /* the one color to change for a different accent; everything below follows it (see the @supports block
+     at the end of this file) */
+  --uiAccentColor: rgb(77, 159, 255);
   --accentLight: rgb(111, 180, 255);
+  /* fill behind white text and icons: at least 4.5:1 against white */
   --accentDeep: rgb(31, 111, 235);
+  --accentDeeper: rgb(25, 91, 193);
+  --accentDeepGlow: rgba(31, 111, 235, 0.16);
   --accentSoft: rgba(77, 159, 255, 0.16);
+  --accentSoftHover: rgba(77, 159, 255, 0.24);
   --accentSofter: rgba(77, 159, 255, 0.08);
   --accentRing: rgba(111, 180, 255, 0.4);
-  --accentGradient: linear-gradient(135deg, var(--uiAccentColor), var(--btnSubmitColor));
+  --accentGradient: linear-gradient(135deg, var(--btnSubmitColor), var(--accentDeeper));
   --darkerGradientPoint: #010204;
   --darkerGradientPointAlpha: rgba(1, 2, 4, 0.9);
   --lighterGradientPoint: #04060e;
@@ -32,15 +36,14 @@
   --selectorBackgroundColor: #121a2c;
   --selectorBackgroundColorAlpha: rgba(18, 26, 44, 0.66);
   --activeColorAlpha: rgba(77, 159, 255, 0.9);
-  --activeColor: rgb(77, 159, 255);
-  --osdSeekBarPlayedColor: rgb(77, 159, 255);
+  --activeColor: var(--uiAccentColor);
+  --osdSeekBarPlayedColor: var(--uiAccentColor);
   --osdSeekBarBufferedColorAlpha: rgba(139, 151, 176, 0.35);
   --osdSeekBarThumbColor: var(--textColor);
   --tableBodyColor: #0a0e1a;
-  --uiAccentColor: rgb(77, 159, 255);
-  --uiAccentColorHover: rgb(111, 180, 255);
-  --btnMiniPlayColor: rgb(31, 111, 235);
-  --btnMiniPlayBorderColor: rgb(111, 180, 255);
+  --uiAccentColorHover: var(--accentLight);
+  --btnMiniPlayColor: var(--accentDeep);
+  --btnMiniPlayBorderColor: var(--accentLight);
   /* surfaces (glass panels, menus, dialogs) */
   --surfaceColor: rgba(10, 14, 26, 0.9);
   --surfaceRaisedColor: rgba(16, 23, 40, 0.94);
@@ -51,12 +54,12 @@
   /* Base component colors */
   --btnDeleteColor: rgb(169, 29, 29);
   --btnDeleteBorderColor: rgb(217, 84, 84);
-  --btnSubmitColor: rgb(31, 111, 235);
-  --btnSubmitBorderColor: rgb(111, 180, 255);
-  --checkboxCheckedBgColor: rgb(77, 159, 255);
-  --highlightOutlineColor: rgb(77, 159, 255);
+  --btnSubmitColor: var(--accentDeep);
+  --btnSubmitBorderColor: var(--accentLight);
+  --checkboxCheckedBgColor: var(--accentDeep);
+  --highlightOutlineColor: var(--uiAccentColor);
   --indicatorColor: rgba(55, 55, 55, 0.85);
-  --playedIndicatorColor: rgb(34, 197, 94);
+  --playedIndicatorColor: rgb(21, 145, 66);
   --accentGlow: rgba(77, 159, 255, 0.4);
   --inputFocusGlow: rgba(77, 159, 255, 0.16);
   --defaultBorder: var(--borderWidth) solid var(--borderColor);
@@ -64,7 +67,8 @@
   /* dark theme based text colors */
   --textColor: #e6ebf5;
   --dimTextColor: #8b97b0;
-  --mutedTextColor: #5d6880;
+  --mutedTextColor: #7a86a0;
+  --placeholderIconColor: #667390;
   /* ------------------------------------------------------------------
      Textures
      ------------------------------------------------------------------ */
@@ -172,6 +176,30 @@
   --cardHoverScale: 1.02;
 }
 
+/* Derive every accent shade from --uiAccentColor, so overriding that one variable recolors the whole theme.
+   Browsers without relative colors (older TVs) keep the static blue shades above. */
+@supports (color: color(from red srgb-linear r g b)) {
+  :root {
+    --accentLight: color-mix(in srgb, var(--uiAccentColor) 81%, white);
+    --accentDeepBase: oklch(from var(--uiAccentColor) min(l, 0.5686) calc(c * 1.2436) calc(h + 5.54));
+    /* luminance is capped at 0.18, which keeps white text at 4.5:1 or better on any accent */
+    --accentDeepScale: min(1, 0.18 / max(0.001, 0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1)));
+    --accentDeep: color(from var(--accentDeepBase) srgb-linear calc(clamp(0, r, 1) * var(--accentDeepScale)) calc(clamp(0, g, 1) * var(--accentDeepScale)) calc(clamp(0, b, 1) * var(--accentDeepScale)));
+    --accentDeeper: color-mix(in srgb, var(--accentDeep) 82%, black);
+    --accentDeepGlow: rgb(from var(--accentDeep) r g b / 0.16);
+    --accentSoft: rgb(from var(--uiAccentColor) r g b / 0.16);
+    --accentSoftHover: rgb(from var(--uiAccentColor) r g b / 0.24);
+    --accentSofter: rgb(from var(--uiAccentColor) r g b / 0.08);
+    --accentRing: rgb(from var(--accentLight) r g b / 0.4);
+    --accentGlow: rgb(from var(--uiAccentColor) r g b / 0.4);
+    --inputFocusGlow: rgb(from var(--uiAccentColor) r g b / 0.16);
+    --gradientPointAlpha: rgb(from var(--uiAccentColor) r g b / 0.08);
+    --activeColorAlpha: rgb(from var(--uiAccentColor) r g b / 0.9);
+    --lighterBorderColor: rgb(from var(--accentLight) r g b / 0.25);
+    --backgroundAbyssGlow: radial-gradient(1100px 650px at 82% -15%, rgb(from var(--accentDeep) r g b / 0.1), transparent 60%),
+      radial-gradient(800px 500px at 0% 115%, rgb(from var(--uiAccentColor) r g b / 0.06), transparent 55%);
+  }
+}
 /* Jellyfin 12+ builds its UI (modern layout app bar, library toolbar, menus, dialogs, form controls)
    on MUI CSS variables and derives every built-in theme from them. Mapping the AspenFin palette onto
    these variables themes all of those surfaces at once.
@@ -179,17 +207,17 @@
    so AspenFin stays consistent no matter which base theme a user picked in their display settings. */
 :root,
 :root[data-theme] {
-  --jf-palette-primary-main: rgb(77, 159, 255);
-  --jf-palette-primary-light: rgb(111, 180, 255);
-  --jf-palette-primary-dark: rgb(31, 111, 235);
+  --jf-palette-primary-main: var(--uiAccentColor);
+  --jf-palette-primary-light: var(--accentLight);
+  --jf-palette-primary-dark: var(--accentDeep);
   --jf-palette-primary-contrastText: #fff;
   --jf-palette-primary-mainChannel: 77 159 255;
   --jf-palette-primary-lightChannel: 111 180 255;
   --jf-palette-primary-darkChannel: 31 111 235;
   --jf-palette-primary-contrastTextChannel: 255 255 255;
-  --jf-palette-secondary-main: rgb(77, 159, 255);
-  --jf-palette-secondary-light: rgb(111, 180, 255);
-  --jf-palette-secondary-dark: rgb(31, 111, 235);
+  --jf-palette-secondary-main: var(--uiAccentColor);
+  --jf-palette-secondary-light: var(--accentLight);
+  --jf-palette-secondary-dark: var(--accentDeep);
   --jf-palette-secondary-contrastText: #fff;
   --jf-palette-secondary-mainChannel: 77 159 255;
   --jf-palette-secondary-lightChannel: 111 180 255;
@@ -223,7 +251,7 @@
   --jf-palette-action-activeChannel: 230 235 245;
   --jf-palette-action-hover: rgba(160, 190, 255, 0.08);
   --jf-palette-action-hoverOpacity: 0.08;
-  --jf-palette-action-selected: rgba(77, 159, 255, 0.16);
+  --jf-palette-action-selected: var(--accentSoft);
   --jf-palette-action-selectedChannel: 77 159 255;
   --jf-palette-action-selectedOpacity: 0.16;
   --jf-palette-action-focus: rgba(77, 159, 255, 0.2);
@@ -242,7 +270,7 @@
   --jf-palette-FilledInput-bg: #121a2c;
   --jf-palette-FilledInput-hoverBg: #16203a;
   --jf-palette-FilledInput-disabledBg: rgba(18, 26, 44, 0.5);
-  --jf-palette-FilledInput-borderColor: rgba(111, 180, 255, 0.25);
+  --jf-palette-FilledInput-borderColor: var(--lighterBorderColor);
   --jf-palette-LinearProgress-primaryBg: rgba(77, 159, 255, 0.2);
   --jf-palette-Slider-primaryTrack: rgba(77, 159, 255, 0.3);
   --jf-palette-SnackbarContent-bg: rgba(16, 23, 40, 0.96);
@@ -273,6 +301,23 @@
   --jf-font-h3: 600 1.17rem/1.167 "Inter", sans-serif;
 }
 
+/* MUI builds translucent shades as rgba(<channels> / <opacity>). With relative colors the channels can
+   follow --uiAccentColor: "from <color> r g b" slots into the same place as "77 159 255". */
+@supports (color: rgba(from red r g b/0.5)) {
+  :root,
+  :root[data-theme] {
+    --jf-palette-primary-mainChannel: from var(--uiAccentColor) r g b;
+    --jf-palette-primary-lightChannel: from var(--accentLight) r g b;
+    --jf-palette-primary-darkChannel: from var(--accentDeep) r g b;
+    --jf-palette-secondary-mainChannel: from var(--uiAccentColor) r g b;
+    --jf-palette-secondary-lightChannel: from var(--accentLight) r g b;
+    --jf-palette-secondary-darkChannel: from var(--accentDeep) r g b;
+    --jf-palette-action-selectedChannel: from var(--uiAccentColor) r g b;
+    --jf-palette-action-focus: rgb(from var(--uiAccentColor) r g b / 0.2);
+    --jf-palette-LinearProgress-primaryBg: rgb(from var(--uiAccentColor) r g b / 0.2);
+    --jf-palette-Slider-primaryTrack: rgb(from var(--uiAccentColor) r g b / 0.3);
+  }
+}
 html {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
@@ -333,7 +378,7 @@ html {
 }
 
 ::selection {
-  background: var(--activeColorAlpha);
+  background: var(--accentDeep);
   color: #fff;
 }
 
@@ -377,12 +422,12 @@ select {
   }
 }
 /* Material Symbols Rounded - Minimal */
-/* https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add,airplay,album,arrow_back,arrow_forward,arrow_upward,audiotrack,autorenew,backspace,book,brightness_high,call_split,cast,check,chevron_left,chevron_right,clear,close,closed_caption,cloud_download,content_copy,dashboard,delete,devices_other,download,drag_handle,dvr,exit_to_app,expand_more,explore,fast_forward,fast_rewind,favorite,fiber_manual_record,fiber_smart_record,file_download,filter_alt,folder,folder_open,forward_30,fullscreen,get_app,groups,home,image,info,info_outline,keyboard,keyboard_arrow_down,keyboard_arrow_left,keyboard_arrow_right,keyboard_arrow_up,keyboard_return,library_add_check,live_tv,local_movies,lock,lyrics,menu,mode_edit,more_vert,movie,music_note,music_video,navigate_before,navigate_next,pause,pause_circle_filled,pause_circle_outline,person,phonelink_lock,photo,photo_album,picture_in_picture_alt,play,play_arrow,play_circle_filled,play_circle_outline,playlist_add,preview,queue,queue_music,quiz,redo,refresh,remove_circle,remove_red_eye,repeat,repeat_one,replay,replay_10,save,schedule,search,settings,shuffle,skip_next,skip_previous,sort_by_alpha,space_bar,star,stop,storage,subtitles,sync,text_decrease,text_increase,theaters,toc,tv,undo,update,video_library,videocam,view_comfy,volume_off,volume_up */
+/* https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add,airplay,album,arrow_back,arrow_forward,arrow_upward,audiotrack,autorenew,backspace,book,brightness_high,call_split,cast,check,chevron_left,chevron_right,clear,close,closed_caption,cloud_download,content_copy,dashboard,delete,devices_other,download,drag_handle,dvr,exit_to_app,expand_more,explore,fast_forward,fast_rewind,favorite,fiber_manual_record,fiber_smart_record,file_download,filter_alt,folder,folder_open,forward_30,fullscreen,get_app,groups,home,image,info,info_outline,keyboard,keyboard_arrow_down,keyboard_arrow_left,keyboard_arrow_right,keyboard_arrow_up,keyboard_return,library_add_check,live_tv,local_movies,lock,lyrics,menu,mode_edit,more_vert,movie,music_note,music_video,navigate_before,navigate_next,ondemand_video,pause,pause_circle_filled,pause_circle_outline,person,phonelink_lock,photo,photo_album,picture_in_picture_alt,play,play_arrow,play_circle_filled,play_circle_outline,playlist_add,preview,queue,queue_music,quiz,redo,refresh,remove_circle,remove_red_eye,repeat,repeat_one,replay,replay_10,save,schedule,search,settings,shuffle,skip_next,skip_previous,sort_by_alpha,space_bar,star,stop,storage,subtitles,sync,text_decrease,text_increase,theaters,toc,tv,undo,update,video_library,videocam,view_comfy,volume_off,volume_up */
 @font-face {
   font-family: "Material Symbols Rounded Minimal";
   font-style: normal;
   font-weight: 100 700;
-  src: url(https://fonts.gstatic.com/l/font?kit=sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjzarESMdAUY9qjb3u1M7e05tMSFFiwiIx7ihGnzWmz-lkbsBJUso54WUKiEWtV5-yu0mchXaMnO1vqpcxiqEd46a1XUtwWncyNNmxYr8hocRsPBG56BqeEkny0qMU_aSz_M2MYR8p9qc8uUfT0rnccAg__qWWJGuzJMRCBsajdQcef&skey=70ddea8fe54d532e&v=v346) format("woff2");
+  src: url(https://fonts.gstatic.com/l/font?kit=sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjzarESMdAUY9qjb3u1M7e05tMSFFiwiIx7ihGnzWmz-lkbsBJUso54WUKiEWtV5-yu0mchXaMnO1vqpcxiqEd46a1XUtwWncyNNmxYr8hocRsPBG56BqeEkny0qMU_aSz_M2MYR8p9qc8uUfT0rnccAg__6WWJGuzJMRCBsajdQcef&skey=70ddea8fe54d532e&v=v392) format("woff2");
 }
 /* Material Symbols Rounded - Full */
 /* https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200 */
@@ -425,7 +470,7 @@ select {
 .dashboardFooter::after {
   content: var(--aspenFinFooterText);
   font-size: 0.8em;
-  color: var(--borderColor);
+  color: var(--mutedTextColor);
   display: inline-grid;
   width: 100%;
   width: -webkit-fill-available;
@@ -434,7 +479,7 @@ select {
 }
 
 .cardImageIcon {
-  color: var(--borderColor);
+  color: var(--placeholderIconColor);
 }
 
 .cardPadder .cardImageIcon {
@@ -460,8 +505,19 @@ select {
 .emby-button.show-focus:focus,
 .paper-icon-button-light.show-focus:focus,
 .emby-tabs .emby-button.show-focus:focus {
-  background-color: var(--highlightOutlineColor) !important;
+  background-color: var(--accentDeep) !important;
   color: #fff !important;
+}
+
+/* multi-select toolbar and TV dropdowns: stock Jellyfin puts white on the plain accent */
+.selectionCommandsPanel,
+.emby-select-tv-withcolor:focus {
+  background-color: var(--accentDeep) !important;
+}
+
+.selectionCommandsPanel .paper-icon-button-light:not(:disabled):hover,
+.selectionCommandsPanel .paper-icon-button-light:not(:disabled):focus {
+  background-color: var(--accentDeeper);
 }
 
 .emby-tabs .emby-button.show-focus:focus {
@@ -1988,7 +2044,7 @@ progress + span {
 
 .layout-desktop .itemExternalLinks > a:hover,
 .itemExternalLinks > a:active {
-  background-color: var(--activeColor) !important;
+  background-color: var(--accentDeep) !important;
   color: white !important;
 }
 
@@ -2585,7 +2641,8 @@ div[data-role=controlgroup] a.ui-btn-active {
 }
 
 .button-submit {
-  background: linear-gradient(135deg, var(--uiAccentColor), var(--btnSubmitColor)) !important;
+  color: #fff;
+  background: var(--accentGradient) !important;
   border: solid var(--btnSubmitBorderColor) var(--borderWidth) !important;
   box-shadow: 0 6px 18px -8px var(--accentGlow);
 }
@@ -2717,7 +2774,11 @@ div[data-role=controlgroup] a.ui-btn-active {
 }
 
 .listItem:focus {
-  background: var(--highlightOutlineColor);
+  background: var(--accentDeep);
+}
+
+.listItem:focus .listItemBodyText {
+  color: #fff;
 }
 
 .listItem:active,
@@ -2766,7 +2827,7 @@ div[data-role=controlgroup] a.ui-btn-active {
     margin: 0 0.45em 0 0.45em !important;
 } */
 .actionSheetMenuItem:has(.listItemIcon.check) {
-  background-color: var(--activeColor);
+  background-color: var(--accentDeep);
 }
 
 .actionSheetMenuItem:has(.listItemIcon.check) .listItemBodyText {
@@ -2801,7 +2862,7 @@ div[data-role=controlgroup] a.ui-btn-active {
 }
 
 .navMenuOption-selected {
-  background-color: var(--activeColor) !important;
+  background-color: var(--accentDeep) !important;
 }
 
 #itemDetailPage .detailSection {
@@ -3024,7 +3085,7 @@ div[data-role=controlgroup] a.ui-btn-active {
 .alphaPickerButton {
   font-family: monospace;
   margin: 0.15em;
-  color: rgba(255, 255, 255, 0.25);
+  color: var(--dimTextColor);
 }
 
 .alphaPickerButton-selected {
@@ -3048,7 +3109,8 @@ div[data-role=controlgroup] a.ui-btn-active {
 }
 
 .alphaPickerButton-tv:focus {
-  background-color: var(--highlightOutlineColor);
+  color: #fff;
+  background-color: var(--accentDeep);
   transform: scale(1.75);
 }
 
@@ -3480,7 +3542,7 @@ div[data-role=controlgroup] a.ui-btn-active {
 }
 
 .guide-channelHeaderCell:focus {
-  background-color: var(--highlightOutlineColor) !important;
+  background-color: var(--accentDeep) !important;
 }
 
 .programCell:focus {
@@ -3488,7 +3550,7 @@ div[data-role=controlgroup] a.ui-btn-active {
 }
 
 .programCell:focus > .guideProgramName {
-  background-color: var(--highlightOutlineColor);
+  background-color: var(--accentDeep);
 }
 
 .emby-select-iconbutton {
@@ -3588,7 +3650,8 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
   min-height: 100dvh;
   padding: calc(1em + var(--safeAreaTop)) 1em calc(1em + var(--safeAreaBottom));
   overflow-y: auto;
-  background: radial-gradient(1000px 600px at 50% -10%, rgba(31, 111, 235, 0.16), transparent 60%), linear-gradient(180deg, var(--lighterGradientPoint), var(--darkerGradientPoint)), var(--loginPageBgUrl);
+  /* top to bottom: accent glow, scrim for legible text, the optional custom image, the base gradient */
+  background: radial-gradient(1000px 600px at 50% -10%, var(--accentDeepGlow), transparent 60%), linear-gradient(180deg, rgba(1, 2, 4, 0.35), rgba(1, 2, 4, 0.55)), var(--loginPageBgUrl), linear-gradient(180deg, var(--lighterGradientPoint), var(--darkerGradientPoint));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3603,7 +3666,7 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
   -webkit-backdrop-filter: var(--glassBlur);
   backdrop-filter: var(--glassBlur);
   border: var(--defaultBorder);
-  box-shadow: 0 2em 4em -2em rgba(0, 0, 0, 0.8), 0 0 4em -1em rgba(31, 111, 235, 0.18);
+  box-shadow: 0 2em 4em -2em rgba(0, 0, 0, 0.8), 0 0 4em -1em var(--accentDeepGlow);
   box-sizing: border-box;
   transform: translateY(3em);
 }
@@ -3730,7 +3793,8 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
 }
 
 .filterIndicator {
-  background: var(--activeColor);
+  color: #fff;
+  background: var(--accentDeep);
 }
 
 /* this :not() is needed to prevent affecting the mixed media libraries on the home page */
@@ -3767,7 +3831,7 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
 }
 
 .nowPlayingPageImageContainerNoAlbum .cardImageContainer .cardImageIcon {
-  color: var(--borderColor);
+  color: var(--placeholderIconColor);
 }
 
 .layout-mobile .playlistSection .playlist {
@@ -4232,7 +4296,7 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 
 .MuiMenuItem-root.Mui-selected:hover,
 .MuiMenuItem-root.Mui-selected.Mui-focusVisible {
-  background-color: rgba(77, 159, 255, 0.24);
+  background-color: var(--accentSoftHover);
 }
 
 .MuiMenuItem-root.Mui-focusVisible {
@@ -4539,7 +4603,7 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 }
 
 .MuiAppBar-positionFixed .MuiToolbar-root > .MuiStack-root > .MuiButton-colorPrimary:hover {
-  background-color: rgba(77, 159, 255, 0.22);
+  background-color: var(--accentSoftHover);
 }
 
 /* search, cast, SyncPlay and drawer buttons */
@@ -4604,6 +4668,29 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
   height: 1.75rem;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* "Reset filters", next to the item count while a filter is active (12.2+) */
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root .MuiChip-root + .MuiButton-textPrimary {
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  color: var(--accentLight);
+  font-size: 0.8rem;
+  line-height: 1.75rem;
+  white-space: nowrap;
+  background-color: var(--accentSoft);
+  border-radius: var(--pillRadius);
+  box-shadow: inset 0 0 0 var(--borderWidth) var(--accentRing);
+  transition: background-color var(--transitionFast), color var(--transitionFast);
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root .MuiChip-root + .MuiButton-textPrimary:hover {
+  color: #fff;
+  background-color: var(--accentSoftHover);
+}
+
+.MuiAppBar-positionFixed .MuiToolbar-root + .MuiToolbar-root .MuiChip-root + .MuiButton-textPrimary.Mui-focusVisible {
+  box-shadow: var(--focusRing);
 }
 
 /* play all / shuffle / queue: one accent pill */
@@ -4735,7 +4822,7 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected,
 .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected:hover {
   color: #fff;
-  background-color: var(--uiAccentColor);
+  background-color: var(--accentDeep);
 }
 
 /* ---- small screens ---- */

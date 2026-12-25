@@ -30,19 +30,19 @@ AspenFin also includes:
 In Jellyfin, open **Dashboard -> Branding -> Custom CSS** (**Dashboard -> General** on older versions) and paste:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/AspenFin-jellyfin-theme-build-latest-minified.css");
+@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/AspenFin-jellyfin-theme-build-latest-minified.css");
 ```
 
 Optional Media Bar plugin support:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css");
+@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css");
 ```
 
 Optional custom library covers (see [custom-media-covers.md](custom-media-covers.md)):
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css");
+@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/assets/add-ons/custom-media-covers-latest-min.css");
 ```
 
 ## Customize
@@ -50,10 +50,11 @@ Optional custom library covers (see [custom-media-covers.md](custom-media-covers
 Every option is a CSS variable. Add overrides after the import:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/AspenFin-jellyfin-theme-build-latest-minified.css");
+@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/AspenFin-jellyfin-theme-build-latest-minified.css");
 
 :root {
   --iconPack: "Material Symbols Rounded Minimal"; /* ~115 KB instead of ~5 MB of icons */
+  --uiAccentColor: rgb(77, 159, 255);            /* accent color; every shade follows it */
   --extraCardButtonsVisibility: block;           /* show watched/favorite on card hover */
   --libraryLabelVisibility: block;               /* show library names on library cards */
   --itemTitleVisibility: block;                  /* show the title even when a logo exists */

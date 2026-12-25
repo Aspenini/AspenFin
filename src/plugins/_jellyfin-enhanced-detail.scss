@@ -209,7 +209,7 @@
 .alphaPickerButton {
   font-family: monospace;
   margin: 0.15em;
-  color: rgba(255, 255, 255, 0.25);
+  color: var(--dimTextColor);
 }
 
 .alphaPickerButton-selected {
@@ -233,7 +233,8 @@
 }
 
 .alphaPickerButton-tv:focus {
-  background-color: var(--highlightOutlineColor);
+  color: #fff;
+  background-color: var(--accentDeep);
   transform: scale(1.75);
 }
 

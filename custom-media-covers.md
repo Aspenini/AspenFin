@@ -7,7 +7,7 @@ This add-on replaces Jellyfin library cards with custom thumbnail images.
 Paste this after the main AspenFin import:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css");
+@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/assets/add-ons/custom-media-covers-latest-min.css");
 ```
 
 ## Customize
@@ -15,7 +15,7 @@ Paste this after the main AspenFin import:
 Manual example:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css");
+@import url("https://cdn.jsdelivr.net/gh/Aspenini/AspenFin@master/Theme/assets/add-ons/custom-media-covers-latest-min.css");
 
 :root {
   --colorOverlayMoviesCover: rgb(193, 103, 104);

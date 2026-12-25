@@ -7,7 +7,7 @@
 .dashboardFooter::after {
   content: var(--aspenFinFooterText);
   font-size: 0.8em;
-  color: var(--borderColor);
+  color: var(--mutedTextColor);
   display: inline-grid;
   width: 100%;
   width: -webkit-fill-available;
